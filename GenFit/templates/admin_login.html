@@ -1,0 +1,148 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | GenFit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #E8DCC8;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 420px;
+            padding: 40px 30px;
+            background: #F8F4EC;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #4B332833;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #4B3328;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #4B3328;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4B3328;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #B99B7B;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #B99B7B;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: #4B3328;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #B99B7B;
+        }
+
+        .error-message {
+            color: #a32121;
+            background: #f8dddd;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4B3328;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">GenFit</div>
+
+        <h2>Admin Login</h2>
+
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter Admin Username"
+                required
+                autocomplete="username"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Admin Password"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit" class="login-btn">
+                Login to Dashboard
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Website</a>
+
+    </div>
+
+</body>
+</html>
+```

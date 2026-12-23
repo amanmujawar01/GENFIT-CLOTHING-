@@ -1,0 +1,482 @@
+{
+    "products": [
+        {
+            "id": 4,
+            "name": "Women Wide Leg Pants",
+            "category": "Baggy Slim Fit Pants",
+            "gender": "Women",
+            "brand": "GenFit",
+            "price": 599.25,
+            "color": "Beige",
+            "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600",
+            "description": "Made with a premium, wrinkle-resistant cotton-blend weave infused with elastane for maximum breathability, shape retention, and freedom of movement.",
+            "stock": 12,
+            "mrp": 799.0,
+            "discount": 25.0,
+            "selling_price": 599.25,
+            "images": [
+                "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+            ],
+            "sizes": [
+                "S",
+                "M",
+                "L",
+                "XL"
+            ],
+            "size_stock": {
+                "S": 5,
+                "M": 3,
+                "L": 0,
+                "XL": 4
+            },
+            "rating": 4.2,
+            "review_count": 67,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "beige",
+                    "color": "Beige",
+                    "color_hex": "#A4B99A",
+                    "sizes": [
+                        "S",
+                        "M",
+                        "L",
+                        "XL"
+                    ],
+                    "size_stock": {
+                        "S": 5,
+                        "M": 3,
+                        "L": 0,
+                        "XL": 4
+                    },
+                    "stock": 12,
+                    "images": [
+                        "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+                }
+            ],
+            "is_best_seller": true
+        },
+        {
+            "id": 5,
+            "name": "Men Casual Hoodie",
+            "category": "hoodie",
+            "gender": "Unisex",
+            "brand": "GENFIT",
+            "price": 599.99,
+            "color": "Brown",
+            "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
+            "description": "Crafted from a luxury cotton-rich blend with a plush, brushed interior that feels incredibly soft against the skin while providing natural insulation.",
+            "stock": 17,
+            "mrp": 899.0,
+            "discount": 33.26,
+            "selling_price": 599.99,
+            "images": [
+                "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"
+            ],
+            "sizes": [
+                "S",
+                "M",
+                "L"
+            ],
+            "size_stock": {
+                "S": 3,
+                "M": 10,
+                "L": 4
+            },
+            "rating": 3.9,
+            "review_count": 25,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "brown",
+                    "color": "Brown",
+                    "color_hex": "#A4B99A",
+                    "sizes": [
+                        "S",
+                        "M",
+                        "L"
+                    ],
+                    "size_stock": {
+                        "S": 3,
+                        "M": 10,
+                        "L": 4
+                    },
+                    "stock": 17,
+                    "images": [
+                        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"
+                }
+            ],
+            "is_best_seller": true
+        },
+        {
+            "id": 6,
+            "name": "Women Stylish Hoodie",
+            "category": "hoodie",
+            "gender": "Unisex",
+            "brand": "Bonkers Corner",
+            "price": 899.42,
+            "color": "Cream",
+            "image": "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600",
+            "description": "Thick, dual-layered hood that holds its shape and provides extra warmth, complete with matte metal-tipped tonal drawstrings.",
+            "stock": 19,
+            "mrp": 1399.0,
+            "discount": 35.71,
+            "selling_price": 899.42,
+            "images": [
+                "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600"
+            ],
+            "sizes": [
+                "S",
+                "M",
+                "L"
+            ],
+            "size_stock": {
+                "S": 10,
+                "M": 0,
+                "L": 9
+            },
+            "rating": 4.6,
+            "review_count": 16,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "cream",
+                    "color": "Cream",
+                    "color_hex": "#A4B99A",
+                    "sizes": [
+                        "S",
+                        "M",
+                        "L"
+                    ],
+                    "size_stock": {
+                        "S": 10,
+                        "M": 0,
+                        "L": 9
+                    },
+                    "stock": 19,
+                    "images": [
+                        "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600"
+                }
+            ],
+            "is_best_seller": false
+        },
+        {
+            "id": 9,
+            "name": "Bonkers Corner Men Relaxed Fit Cotton Track - Black",
+            "category": "Bonkers Corner",
+            "gender": "Women",
+            "brand": "Bonkers Corner",
+            "price": 599.25,
+            "color": "Black",
+            "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600",
+            "description": "Comfortable relaxed fit cotton track pants.",
+            "stock": 5,
+            "mrp": 799.0,
+            "discount": 25.0,
+            "selling_price": 599.25,
+            "images": [
+                "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600"
+            ],
+            "sizes": [
+                "S",
+                "M",
+                "L"
+            ],
+            "size_stock": {
+                "S": 2,
+                "M": 3,
+                "L": 0
+            },
+            "rating": 0.0,
+            "review_count": 0,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "black",
+                    "color": "Black",
+                    "color_hex": "#A4B99A",
+                    "sizes": [
+                        "S",
+                        "M",
+                        "L"
+                    ],
+                    "size_stock": {
+                        "S": 2,
+                        "M": 3,
+                        "L": 0
+                    },
+                    "stock": 5,
+                    "images": [
+                        "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600"
+                }
+            ],
+            "is_best_seller": false
+        },
+        {
+            "id": 11,
+            "name": "Women Relaxed Fit Cotton Track - Beige",
+            "category": "Bonkers Corner",
+            "gender": "Women",
+            "brand": "Bonkers Corner",
+            "price": 1399.0,
+            "color": "Beige",
+            "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600",
+            "description": "Stylish and comfortable cotton track pants.",
+            "stock": 10,
+            "mrp": 1399.0,
+            "discount": 0,
+            "selling_price": 1399.0,
+            "images": [
+                "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600"
+            ],
+            "sizes": [],
+            "size_stock": {},
+            "rating": 0,
+            "review_count": 0,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "beige",
+                    "color": "Beige",
+                    "color_hex": "#A4B99A",
+                    "images": [
+                        "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600",
+                    "sizes": [],
+                    "size_stock": {},
+                    "stock": 10
+                }
+            ],
+            "is_best_seller": false
+        },
+        {
+            "id": 12,
+            "name": "Women Relaxed Fit Cotton Track - Brown",
+            "category": "Bonkers Corner",
+            "gender": "Women",
+            "brand": "Bonkers Corner",
+            "price": 1499.0,
+            "color": "Brown",
+            "image": "https://images.unsplash.com/photo-1544441893-675973e31985?w=600",
+            "description": "Everyday relaxed fit cotton track pants.",
+            "stock": 10,
+            "mrp": 1499.0,
+            "discount": 0,
+            "selling_price": 1499.0,
+            "images": [
+                "https://images.unsplash.com/photo-1544441893-675973e31985?w=600"
+            ],
+            "sizes": [],
+            "size_stock": {},
+            "rating": 0,
+            "review_count": 0,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "brown",
+                    "color": "Brown",
+                    "color_hex": "#A4B99A",
+                    "images": [
+                        "https://images.unsplash.com/photo-1544441893-675973e31985?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1544441893-675973e31985?w=600",
+                    "sizes": [],
+                    "size_stock": {},
+                    "stock": 10
+                }
+            ],
+            "is_best_seller": false
+        },
+        {
+            "id": 13,
+            "name": "Men Classic Henley T-Shirt - Black",
+            "category": "Henley T-Shirts",
+            "gender": "Men",
+            "brand": "GenFit",
+            "price": 899.0,
+            "color": "Black",
+            "image": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600",
+            "description": "Classic cotton Henley neck T-shirt.",
+            "stock": 10,
+            "mrp": 899.0,
+            "discount": 0,
+            "selling_price": 899.0,
+            "images": [
+                "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600"
+            ],
+            "sizes": [],
+            "size_stock": {},
+            "rating": 0,
+            "review_count": 0,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "black",
+                    "color": "Black",
+                    "color_hex": "#A4B99A",
+                    "images": [
+                        "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600",
+                    "sizes": [],
+                    "size_stock": {},
+                    "stock": 10
+                }
+            ],
+            "is_best_seller": false
+        },
+        {
+            "id": 14,
+            "name": "Men Henley T-Shirt - White",
+            "category": "Henley T-Shirts",
+            "gender": "Men",
+            "brand": "GenFit",
+            "price": 949.0,
+            "color": "White",
+            "image": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600",
+            "description": "Comfortable everyday Henley T-shirt.",
+            "stock": 10,
+            "mrp": 949.0,
+            "discount": 0,
+            "selling_price": 949.0,
+            "images": [
+                "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600"
+            ],
+            "sizes": [],
+            "size_stock": {},
+            "rating": 0,
+            "review_count": 0,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "white",
+                    "color": "White",
+                    "color_hex": "#A4B99A",
+                    "images": [
+                        "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600",
+                    "sizes": [],
+                    "size_stock": {},
+                    "stock": 10
+                }
+            ],
+            "is_best_seller": false
+        },
+        {
+            "id": 15,
+            "name": "Women Henley T-Shirt - Beige",
+            "category": "Henley T-Shirts",
+            "gender": "Women",
+            "brand": "GenFit",
+            "price": 849.0,
+            "color": "Beige",
+            "image": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600",
+            "description": "Elegant and comfortable Henley T-shirt.",
+            "stock": 7,
+            "mrp": 849.0,
+            "discount": 0,
+            "selling_price": 849.0,
+            "images": [
+                "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600"
+            ],
+            "sizes": [
+                "S",
+                "M"
+            ],
+            "size_stock": {
+                "S": 0,
+                "M": 1
+            },
+            "rating": 3.0,
+            "review_count": 300,
+            "is_new_arrival": true,
+            "variants": [
+                {
+                    "id": "beige",
+                    "color": "Beige",
+                    "color_hex": "#A4B99A",
+                    "sizes": [
+                        "S",
+                        "M"
+                    ],
+                    "size_stock": {
+                        "S": 0,
+                        "M": 1
+                    },
+                    "stock": 1,
+                    "images": [
+                        "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600"
+                },
+                {
+                    "id": "brown",
+                    "color": "brown",
+                    "color_hex": "#654321",
+                    "sizes": [
+                        "S",
+                        "M"
+                    ],
+                    "size_stock": {
+                        "S": 2,
+                        "M": 4
+                    },
+                    "stock": 6,
+                    "images": [
+                        "product-a5ce5bb011204fd0a45327b6cf068bd7.jpg"
+                    ],
+                    "image": "product-a5ce5bb011204fd0a45327b6cf068bd7.jpg"
+                }
+            ],
+            "is_best_seller": false
+        },
+        {
+            "id": 16,
+            "name": "Women Henley T-Shirt - Brown",
+            "category": "Henley T-Shirts",
+            "gender": "Women",
+            "brand": "GenFit",
+            "price": 899.0,
+            "color": "Chocolate Brown",
+            "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600",
+            "description": "Stylish Henley T-shirt for everyday wear.",
+            "stock": 10,
+            "mrp": 899.0,
+            "discount": 0,
+            "selling_price": 899.0,
+            "images": [
+                "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600"
+            ],
+            "sizes": [],
+            "size_stock": {},
+            "rating": 0,
+            "review_count": 0,
+            "is_new_arrival": false,
+            "variants": [
+                {
+                    "id": "chocolate-brown",
+                    "color": "Chocolate Brown",
+                    "color_hex": "#A4B99A",
+                    "images": [
+                        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600"
+                    ],
+                    "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600",
+                    "sizes": [],
+                    "size_stock": {},
+                    "stock": 10
+                }
+            ],
+            "is_best_seller": false
+        }
+    ]
+}

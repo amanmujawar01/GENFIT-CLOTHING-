@@ -1,0 +1,1424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+
+    <title>{{ product.name }} | GenFit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #F8F4EC;
+            color: #29211D;
+            font-family: 'DM Sans', Arial, sans-serif;
+        }
+
+        button, input { font-family: inherit; }
+
+        .breadcrumb {
+            max-width: 1250px;
+            margin: 25px auto;
+            padding: 0 20px;
+            color: #806653;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #806653;
+            text-decoration: none;
+        }
+
+        .product-container {
+            max-width: 1250px;
+            margin: 20px auto 70px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 65px;
+        }
+
+        /* IMAGE GALLERY */
+
+        .gallery { min-width: 0; }
+
+        .main-image-box {
+            position: relative;
+            background: #E8DCC8;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4 / 4.5;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity .25s ease, transform .5s ease;
+        }
+
+        .main-image-box:hover .main-image {
+            transform: scale(1.035);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: #4B3328;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .thumbnail {
+            width: 85px;
+            height: 95px;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #E8DCC8;
+            padding: 0;
+            transition: border-color .2s ease, transform .2s ease;
+        }
+
+        .thumbnail:hover { transform: translateY(-3px); }
+        .thumbnail.active { border-color: #4B3328; }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* PRODUCT INFORMATION */
+
+        .product-info { padding: 10px 0; }
+
+        .product-category {
+            color: #9A7657;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        .product-info h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 44px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin: 12px 0;
+            color: #4B3328;
+        }
+
+        .brand-name {
+            color: #806653;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 17px 0;
+            font-size: 15px;
+        }
+
+        .stars {
+            color: #D49B28;
+            letter-spacing: 2px;
+            font-size: 20px;
+        }
+
+        .review-count { color: #806653; }
+
+        /* PRICING */
+
+        .pricing {
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .selling-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: #4B3328;
+        }
+
+        .mrp {
+            font-size: 19px;
+            color: #968577;
+            text-decoration: line-through;
+        }
+
+        .discount-text {
+            color: #287A48;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .tax-info {
+            font-size: 12px;
+            color: #806653;
+            margin-top: -15px;
+        }
+
+        .description {
+            color: #665448;
+            line-height: 1.9;
+            margin: 25px 0;
+            font-size: 17px;
+            white-space: pre-line;
+        }
+
+        .divider {
+            height: 1px;
+            background: #E5D8C8;
+            margin: 23px 0;
+        }
+
+        .field-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 13px;
+            display: block;
+            color: #4B3328;
+        }
+
+        /* COLOUR SELECTION */
+
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .color-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 3px;
+            color: #665448;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .color-circle {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            border: 3px solid #F8F4EC;
+            outline: 1px solid #B99B7B;
+            transition: transform .2s ease, outline .2s ease;
+        }
+
+        .color-option:hover .color-circle {
+            transform: scale(1.1);
+        }
+
+        .color-option.active .color-circle {
+            outline: 3px solid #465B45;
+            outline-offset: 2px;
+        }
+
+        .color-option.active { color: #465B45; }
+
+        .selected-color-name {
+            color: #465B45;
+            font-weight: 800;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        /* SIZE BUTTONS */
+
+        .size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .size-btn {
+            min-width: 53px;
+            height: 48px;
+            padding: 0 13px;
+            border: 1.5px solid #C8B39B;
+            border-radius: 7px;
+            background: #FFFDF9;
+            color: #4B3328;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+
+        .size-btn:hover:not(:disabled) {
+            border-color: #4B3328;
+            transform: translateY(-3px);
+        }
+
+        .size-btn.active {
+            background: #4B3328;
+            color: white;
+            border-color: #4B3328;
+            box-shadow: 0 5px 12px rgba(75, 51, 40, .2);
+        }
+
+        .size-btn:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+            text-decoration: line-through;
+            transform: none;
+        }
+
+        .size-select { display: none; }
+
+        .stock-message {
+            margin-top: 12px;
+            font-size: 15px;
+            color: #287A48;
+            font-weight: 700;
+        }
+
+        .out-stock { color: #B3261E; }
+
+        /* QUANTITY */
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            width: fit-content;
+            border: 1px solid #B99B7B;
+            border-radius: 7px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .quantity-control button {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: #E8DCC8;
+            color: #4B3328;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        .quantity-control button:hover {
+            background: #D6C3A9;
+        }
+
+        .quantity-control input {
+            width: 55px;
+            height: 44px;
+            border: none;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: #4B3328;
+            outline: none;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 54px 1fr 1fr;
+            gap: 13px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .add-to-cart, .buy-now {
+            position: relative;
+            min-height: 55px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .add-to-cart {
+            background: #E8DCC8;
+            color: #4B3328;
+            border: 1.5px solid #4B3328;
+        }
+
+        .buy-now {
+            background: #4B3328;
+            color: white;
+            border: 1.5px solid #4B3328;
+        }
+
+        .add-to-cart:hover:not(:disabled) {
+            background: #4B3328;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(75, 51, 40, .2);
+        }
+
+        .buy-now::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent, rgba(255,255,255,.3), transparent);
+            transform: skewX(-20deg);
+            transition: left .6s ease;
+        }
+
+        .buy-now:hover:not(:disabled)::before { left: 140%; }
+
+        .buy-now:hover:not(:disabled) {
+            background: #29211D;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(75, 51, 40, .25);
+        }
+
+        .add-to-cart:active:not(:disabled),
+        .buy-now:active:not(:disabled) {
+            transform: scale(.96);
+        }
+
+        .add-to-cart:disabled,
+        .buy-now:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* WISHLIST BUTTON */
+
+        .gf-wishlist-btn {
+            width: 54px;
+            min-width: 54px;
+            height: 55px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 1.5px solid #A4B99A;
+            border-radius: 8px;
+            color: #465B45;
+            background: #FAF9F3;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+            flex: 0 0 auto;
+        }
+
+        .gf-wishlist-btn:hover {
+            background: #E3EBDD;
+            border-color: #465B45;
+        }
+
+        .gf-wishlist-btn.is-active {
+            background: #E3EBDD;
+            border-color: #465B45;
+            color: #465B45;
+        }
+
+        .gf-wishlist-btn svg {
+            display: block;
+        }
+
+        .gf-wishlist-btn:focus-visible {
+            outline: 2px solid #465B45;
+            outline-offset: 3px;
+        }
+
+        .product-features {
+            margin-top: 32px;
+            display: grid;
+            gap: 16px;
+            color: #665448;
+            font-size: 15px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .feature span { font-size: 19px; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 35px;
+            color: #4B3328;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-link:hover { color: #A07850; }
+
+        @media(max-width: 800px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .product-info h1 { font-size: 36px; }
+        }
+
+        @media(max-width: 450px) {
+            .action-buttons {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gf-wishlist-btn {
+                grid-column: 1 / -1;
+                width: 100%;
+            }
+
+            .main-image-box { aspect-ratio: 1 / 1.1; }
+            .product-info h1 { font-size: 32px; }
+            .description { font-size: 16px; }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'includes/navbar.html' %}
+
+<div class="breadcrumb">
+    <a href="{{ url_for('home') }}">Home</a> /
+    <a href="{{ url_for('category', type=product.category) }}">{{ product.category }}</a> /
+    {{ product.name }}
+</div>
+
+<main class="product-container">
+
+    <!-- IMAGE GALLERY -->
+
+    <section class="gallery">
+        <div class="main-image-box">
+
+            <img
+                id="mainProductImage"
+                class="main-image"
+                src=""
+                alt="{{ product.name }}"
+            >
+
+            {% if product.discount|default(0)|float > 0 %}
+                <div class="discount-badge">
+                    {{ product.discount|int }}% OFF
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="thumbnails" id="productThumbnails"></div>
+    </section>
+
+    <!-- PRODUCT INFORMATION -->
+
+    <section class="product-info">
+
+        <div class="product-category">{{ product.category }}</div>
+
+        <h1>{{ product.name }}</h1>
+
+        {% if product.brand %}
+            <p class="brand-name">Brand: {{ product.brand }}</p>
+        {% endif %}
+
+        <div class="rating-row">
+
+            <span class="stars">
+                {% set rating_value = product.rating|default(0)|float %}
+                {% for i in range(1, 6) %}
+                    {% if rating_value >= i %}
+                        ★
+                    {% elif rating_value >= i - 0.5 %}
+                        ½
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+            </span>
+
+            <strong>{{ "%.1f"|format(rating_value) }}/5</strong>
+
+            <span class="review-count">
+                ({{ product.review_count|default(0) }} reviews)
+            </span>
+
+        </div>
+
+        <!-- PRICE -->
+
+        <div class="pricing">
+
+            <span class="selling-price">
+                ₹{{ "%.2f"|format(product.selling_price|default(product.price)|float) }}
+            </span>
+
+            {% if product.discount|default(0)|float > 0 %}
+
+                <span class="mrp">
+                    ₹{{ "%.2f"|format(product.mrp|default(product.price)|float) }}
+                </span>
+
+                <span class="discount-text">
+                    {{ product.discount|int }}% OFF
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <p class="tax-info">Inclusive of applicable taxes</p>
+
+        <div class="divider"></div>
+
+        <p class="description">
+            {{ product.description or "Discover everyday style with GenFit." }}
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- COLOUR SELECTION -->
+
+        <div id="colorSection" style="display:none;">
+
+            <label class="field-title">Select Colour</label>
+
+            <div class="color-options" id="colorOptions"></div>
+
+            <div class="selected-color-name" id="selectedColorName"></div>
+
+            <div class="divider"></div>
+
+        </div>
+
+        <!-- SIZE SELECTION -->
+
+        <label class="field-title" id="sizeTitle">Select Size</label>
+
+        <div class="size-options" id="sizeOptions"></div>
+
+        <select id="product-size" class="size-select" aria-hidden="true" tabindex="-1">
+            <option value="">Choose your size</option>
+        </select>
+
+        <p class="stock-message" id="stock-message">
+            Please select your size.
+        </p>
+
+        <!-- QUANTITY -->
+
+        <label class="field-title" style="margin-top:25px;">
+            Quantity
+        </label>
+
+        <div class="quantity-control">
+
+            <button type="button" id="quantity-minus" aria-label="Decrease quantity">−</button>
+
+            <input
+                type="number"
+                id="product-quantity"
+                value="1"
+                min="1"
+                max="0"
+            >
+
+            <button type="button" id="quantity-plus" aria-label="Increase quantity">+</button>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-buttons">
+
+            <!-- WISHLIST BUTTON -->
+
+            <button
+                type="button"
+                class="gf-wishlist-btn"
+                id="productWishlistButton"
+                data-product="{}"
+                aria-label="Add to wishlist"
+                title="Add to wishlist"
+                aria-pressed="false">
+            </button>
+
+            <button type="button" class="add-to-cart" disabled>
+                🛒 Add to Cart
+            </button>
+
+            <button type="button" class="buy-now" disabled>
+                Buy Now →
+            </button>
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="product-features">
+
+            <div class="feature">
+                <span>🚚</span>
+                <strong>Delivery available</strong>
+            </div>
+
+            <div class="feature">
+                <span>🔒</span>
+                <strong>Secure shopping experience</strong>
+            </div>
+
+            <div class="feature">
+                <span>♻️</span>
+                <strong>Quality-focused everyday wear</strong>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Continue Shopping
+        </a>
+
+    </section>
+
+</main>
+
+<script>
+"use strict";
+
+/* =========================================
+   PRODUCT DATA
+========================================= */
+
+const originalProduct = {{ product | tojson }};
+
+const rawVariants = Array.isArray(originalProduct.variants)
+    ? originalProduct.variants
+    : [];
+
+const legacyImages = Array.isArray(originalProduct.images)
+    ? originalProduct.images
+    : (originalProduct.image ? [originalProduct.image] : []);
+
+const legacyVariant = {
+    id: "default",
+    color: originalProduct.color || "Default",
+    color_hex: "#654321",
+    images: legacyImages,
+    sizes: Array.isArray(originalProduct.sizes)
+        ? originalProduct.sizes
+        : [],
+    size_stock: originalProduct.size_stock || {},
+    stock: Number(originalProduct.stock) || 0
+};
+
+const variants = rawVariants.length
+    ? rawVariants
+    : [legacyVariant];
+
+let selectedVariantIndex = 0;
+let selectedSize = "";
+let selectedStock = 0;
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const mainImage = document.getElementById("mainProductImage");
+const thumbnails = document.getElementById("productThumbnails");
+
+const colorSection = document.getElementById("colorSection");
+const colorOptions = document.getElementById("colorOptions");
+const selectedColorName = document.getElementById("selectedColorName");
+
+const sizeOptions = document.getElementById("sizeOptions");
+const sizeSelect = document.getElementById("product-size");
+const sizeTitle = document.getElementById("sizeTitle");
+
+const stockMessage = document.getElementById("stock-message");
+const quantityInput = document.getElementById("product-quantity");
+
+const minusButton = document.getElementById("quantity-minus");
+const plusButton = document.getElementById("quantity-plus");
+
+const addCartButton = document.querySelector(".add-to-cart");
+const buyNowButton = document.querySelector(".buy-now");
+const wishlistButton = document.getElementById("productWishlistButton");
+
+
+/* =========================================
+   IMAGE URL HANDLER
+========================================= */
+
+function getImageUrl(filename) {
+
+    if (!filename) return "";
+
+    const path = String(filename).trim();
+
+    if (
+        path.startsWith("http://") ||
+        path.startsWith("https://") ||
+        path.startsWith("data:")
+    ) {
+        return path;
+    }
+
+    if (path.startsWith("/")) {
+        return path;
+    }
+
+    if (path.startsWith("static/")) {
+        return "/" + path;
+    }
+
+    if (path.startsWith("uploads/")) {
+        return "/static/" + path;
+    }
+
+    return "/static/uploads/" + encodeURIComponent(path);
+}
+
+
+/* =========================================
+   CURRENT VARIANT
+========================================= */
+
+function getCurrentVariant() {
+    return variants[selectedVariantIndex];
+}
+
+
+/* =========================================
+   VARIANT STOCK
+========================================= */
+
+function getStockForSize(variant, size) {
+
+    if (!variant) return 0;
+
+    const sizes = Array.isArray(variant.sizes)
+        ? variant.sizes
+        : [];
+
+    if (!sizes.length) {
+        return Math.max(0, Number(variant.stock) || 0);
+    }
+
+    if (!size) return 0;
+
+    const sizeStock = variant.size_stock || {};
+
+    return Math.max(0, Number(sizeStock[size]) || 0);
+}
+
+
+/* =========================================
+   IMAGE GALLERY
+========================================= */
+
+function renderGallery(variant) {
+
+    const images = Array.isArray(variant.images)
+        ? variant.images
+        : [];
+
+    thumbnails.innerHTML = "";
+
+    if (!images.length) {
+
+        mainImage.removeAttribute("src");
+        mainImage.alt = "No product image available";
+
+        thumbnails.innerHTML =
+            '<p style="color:#806653;">No images available for this colour.</p>';
+
+        return;
+    }
+
+    const firstImage = getImageUrl(images[0]);
+
+    mainImage.style.opacity = "0.3";
+    mainImage.src = firstImage;
+
+    mainImage.onload = () => {
+        mainImage.style.opacity = "1";
+    };
+
+    mainImage.onerror = () => {
+        mainImage.style.opacity = "1";
+    };
+
+    images.forEach((filename, index) => {
+
+        const imageUrl = getImageUrl(filename);
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "thumbnail";
+
+        if (index === 0) {
+            button.classList.add("active");
+        }
+
+        button.setAttribute(
+            "aria-label",
+            "View product image " + (index + 1)
+        );
+
+        const image = document.createElement("img");
+
+        image.src = imageUrl;
+        image.alt = originalProduct.name || "GenFit product";
+
+        image.onerror = function() {
+            this.style.opacity = "0.3";
+        };
+
+        button.appendChild(image);
+
+        button.addEventListener("click", () => {
+
+            thumbnails.querySelectorAll(".thumbnail").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            mainImage.style.opacity = "0.3";
+            mainImage.src = imageUrl;
+
+            mainImage.onload = () => {
+                mainImage.style.opacity = "1";
+            };
+
+        });
+
+        thumbnails.appendChild(button);
+    });
+}
+
+
+/* =========================================
+   COLOUR SWATCHES
+========================================= */
+
+function renderColorOptions() {
+
+    colorOptions.innerHTML = "";
+
+    if (variants.length <= 1) {
+        colorSection.style.display = "none";
+        return;
+    }
+
+    colorSection.style.display = "block";
+
+    variants.forEach((variant, index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "color-option";
+
+        const colorName = variant.color || "Colour";
+
+        button.setAttribute(
+            "aria-label",
+            "Select colour " + colorName
+        );
+
+        button.setAttribute("aria-pressed", "false");
+
+        const circle = document.createElement("span");
+        circle.className = "color-circle";
+
+        circle.style.backgroundColor =
+            /^#[0-9a-fA-F]{6}$/.test(variant.color_hex || "")
+                ? variant.color_hex
+                : "#654321";
+
+        const name = document.createElement("span");
+        name.textContent = colorName;
+
+        button.append(circle, name);
+
+        button.addEventListener("click", () => {
+            selectVariant(index);
+        });
+
+        colorOptions.appendChild(button);
+    });
+}
+
+
+/* =========================================
+   RENDER SIZES
+========================================= */
+
+function renderSizeOptions(variant) {
+
+    sizeOptions.innerHTML = "";
+    sizeSelect.innerHTML = '<option value="">Choose your size</option>';
+
+    selectedSize = "";
+    selectedStock = 0;
+
+    const sizes = Array.isArray(variant.sizes)
+        ? variant.sizes
+        : [];
+
+    if (!sizes.length) {
+
+        sizeTitle.style.display = "none";
+        sizeOptions.style.display = "none";
+        sizeSelect.value = "";
+
+        const stock = Math.max(0, Number(variant.stock) || 0);
+
+        selectedStock = stock;
+
+        quantityInput.min = 1;
+        quantityInput.max = stock;
+        quantityInput.value = stock > 0 ? 1 : 0;
+
+        stockMessage.textContent = stock > 0
+            ? "✓ In Stock - " + stock + " pieces available"
+            : "Sorry! This colour is out of stock.";
+
+        stockMessage.classList.toggle("out-stock", stock <= 0);
+
+        updateActionButtons();
+
+        return;
+    }
+
+    sizeTitle.style.display = "";
+    sizeOptions.style.display = "flex";
+
+    sizes.forEach(size => {
+
+        const stock = getStockForSize(variant, size);
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "size-btn";
+        button.dataset.size = size;
+        button.textContent = size;
+        button.disabled = stock <= 0;
+        button.setAttribute("aria-pressed", "false");
+
+        button.addEventListener("click", () => {
+            selectSize(size);
+        });
+
+        sizeOptions.appendChild(button);
+
+        const option = document.createElement("option");
+
+        option.value = size;
+        option.textContent = size;
+
+        sizeSelect.appendChild(option);
+    });
+
+    quantityInput.min = 1;
+    quantityInput.max = 0;
+    quantityInput.value = 1;
+
+    stockMessage.textContent = "Please select your size.";
+    stockMessage.classList.remove("out-stock");
+
+    updateActionButtons();
+}
+
+
+/* =========================================
+   SELECT COLOUR
+========================================= */
+
+function selectVariant(index) {
+
+    if (index < 0 || index >= variants.length) return;
+
+    selectedVariantIndex = index;
+
+    const variant = getCurrentVariant();
+
+    selectedColorName.textContent =
+        "Selected Colour: " + (variant.color || "Default");
+
+    colorOptions.querySelectorAll(".color-option").forEach((button, i) => {
+
+        const active = i === index;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            active ? "true" : "false"
+        );
+    });
+
+    renderGallery(variant);
+    renderSizeOptions(variant);
+
+    updateProductButtonData();
+}
+
+
+/* =========================================
+   SELECT SIZE
+========================================= */
+
+function selectSize(size) {
+
+    const variant = getCurrentVariant();
+
+    const sizes = Array.isArray(variant.sizes)
+        ? variant.sizes
+        : [];
+
+    if (!sizes.includes(size)) return;
+
+    selectedSize = size;
+    selectedStock = getStockForSize(variant, size);
+
+    sizeSelect.value = size;
+
+    sizeOptions.querySelectorAll(".size-btn").forEach(button => {
+
+        const active = button.dataset.size === size;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            active ? "true" : "false"
+        );
+    });
+
+    quantityInput.min = 1;
+    quantityInput.max = selectedStock;
+    quantityInput.value = selectedStock > 0 ? 1 : 0;
+
+    if (selectedStock > 0) {
+
+        stockMessage.textContent =
+            "✓ " + selectedStock + " pieces available in size " + size;
+
+        stockMessage.classList.remove("out-stock");
+
+    } else {
+
+        stockMessage.textContent =
+            "Sorry! Size " + size + " is out of stock.";
+
+        stockMessage.classList.add("out-stock");
+    }
+
+    updateActionButtons();
+    updateProductButtonData();
+}
+
+
+/* =========================================
+   BUILD CART PRODUCT
+========================================= */
+
+function buildCartProduct() {
+
+    const variant = getCurrentVariant();
+
+    const images = Array.isArray(variant.images)
+        ? variant.images
+        : [];
+
+    const mainImageUrl = images.length
+        ? getImageUrl(images[0])
+        : "";
+
+    const variantStock = Math.max(
+        0,
+        Number(variant.stock) || 0
+    );
+
+    const stockForCart = selectedSize
+        ? selectedStock
+        : variantStock;
+
+    return {
+
+        id: originalProduct.id,
+
+        name: originalProduct.name || "GenFit Product",
+
+        price: Number(
+            originalProduct.selling_price ??
+            originalProduct.price ??
+            0
+        ),
+
+        selling_price: Number(
+            originalProduct.selling_price ??
+            originalProduct.price ??
+            0
+        ),
+
+        mrp: Number(
+            originalProduct.mrp ??
+            originalProduct.price ??
+            0
+        ),
+
+        discount: Number(originalProduct.discount) || 0,
+
+        image: mainImageUrl,
+
+        stock: stockForCart,
+
+        quantity: Math.max(
+            1,
+            Number(quantityInput.value) || 1
+        ),
+
+        size: selectedSize,
+
+        color: variant.color || "Default",
+
+        color_hex: variant.color_hex || "#654321",
+
+        variant_id: variant.id ?? "",
+
+        sizes: Array.isArray(variant.sizes)
+            ? variant.sizes
+            : [],
+
+        size_stock: variant.size_stock || {},
+
+        images: images
+    };
+}
+
+
+/* =========================================
+   UPDATE CART AND WISHLIST BUTTON DATA
+========================================= */
+
+function updateProductButtonData() {
+
+    const product = buildCartProduct();
+    const json = JSON.stringify(product);
+
+    addCartButton.dataset.product = json;
+    buyNowButton.dataset.product = json;
+
+    // Same product data is used by wishlist system.
+    wishlistButton.dataset.product = json;
+}
+
+
+/* =========================================
+   ACTION BUTTON STATES
+========================================= */
+
+function updateActionButtons() {
+
+    const variant = getCurrentVariant();
+
+    const sizes = Array.isArray(variant.sizes)
+        ? variant.sizes
+        : [];
+
+    let stockAvailable = false;
+
+    if (sizes.length) {
+        stockAvailable = Boolean(
+            selectedSize && selectedStock > 0
+        );
+    } else {
+        stockAvailable = Number(variant.stock) > 0;
+    }
+
+    addCartButton.disabled = !stockAvailable;
+    buyNowButton.disabled = !stockAvailable;
+
+    updateProductButtonData();
+}
+
+
+/* =========================================
+   QUANTITY CONTROLS
+========================================= */
+
+minusButton.addEventListener("click", () => {
+
+    const max = Number(quantityInput.max) || 0;
+
+    if (max <= 0) return;
+
+    const current = Number(quantityInput.value) || 1;
+
+    quantityInput.value = Math.max(1, current - 1);
+
+    updateProductButtonData();
+});
+
+
+plusButton.addEventListener("click", () => {
+
+    const current = Number(quantityInput.value) || 1;
+    const max = Number(quantityInput.max) || 0;
+
+    if (current < max) {
+        quantityInput.value = current + 1;
+    }
+
+    updateProductButtonData();
+});
+
+
+quantityInput.addEventListener("change", () => {
+
+    const max = Number(quantityInput.max) || 0;
+
+    if (max <= 0) {
+        quantityInput.value = 0;
+    } else {
+
+        const value = Number(quantityInput.value) || 1;
+
+        quantityInput.value = Math.min(
+            max,
+            Math.max(1, Math.floor(value))
+        );
+    }
+
+    updateProductButtonData();
+});
+
+
+quantityInput.addEventListener("input", () => {
+
+    const max = Number(quantityInput.max) || 0;
+
+    if (max > 0) {
+        const value = Number(quantityInput.value);
+
+        if (Number.isFinite(value) && value > max) {
+            quantityInput.value = max;
+        }
+    }
+
+    updateProductButtonData();
+});
+
+
+/* =========================================
+   INITIALIZE PRODUCT
+========================================= */
+
+renderColorOptions();
+
+selectVariant(0);
+
+updateProductButtonData();
+
+
+/* =========================================
+   NAVBAR CART COUNT
+========================================= */
+
+function updateNavbarCartCount() {
+
+    try {
+
+        const cart = JSON.parse(
+            localStorage.getItem("genfitCart")
+        ) || [];
+
+        const count = cart.reduce((total, item) => {
+            return total + Math.max(
+                0,
+                Number(item.quantity) || 0
+            );
+        }, 0);
+
+        const cartCount = document.getElementById("cart-count");
+
+        if (cartCount) {
+            cartCount.textContent = count;
+        }
+
+    } catch (error) {
+
+        const cartCount = document.getElementById("cart-count");
+
+        if (cartCount) {
+            cartCount.textContent = "0";
+        }
+    }
+}
+
+updateNavbarCartCount();
+
+window.addEventListener("storage", updateNavbarCartCount);
+
+</script>
+
+<script src="{{ url_for('static', filename='js/admin-shortcut.js') }}"></script>
+
+</body>
+</html>

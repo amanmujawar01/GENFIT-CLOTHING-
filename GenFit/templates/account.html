@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+    <title>My Account | GenFit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        :root {
+            --dark:#465B45;
+            --sage:#A4B99A;
+            --mint:#C5D8C0;
+            --light:#E3EBDD;
+            --ivory:#FAF9F3;
+            --text:#263B2A;
+            --muted:#82917D;
+            --border:#E3EBDD;
+        }
+
+        body {
+            background:var(--ivory);
+            color:var(--text);
+            font-family:'DM Sans',sans-serif;
+        }
+
+        a { text-decoration:none; color:inherit; }
+
+        .topbar {
+            height:76px;
+            padding:0 7%;
+            background:#fff;
+            border-bottom:1px solid var(--border);
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        .logo {
+            color:var(--dark);
+            font-size:27px;
+            font-weight:800;
+            letter-spacing:2px;
+        }
+
+        .logo span { color:var(--sage); }
+
+        .home-link {
+            color:var(--dark);
+            font-size:13px;
+            font-weight:700;
+        }
+
+        .container {
+            max-width:1100px;
+            margin:45px auto;
+            padding:0 20px;
+        }
+
+        .heading { margin-bottom:30px; }
+
+        .heading small {
+            color:var(--muted);
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:2px;
+            text-transform:uppercase;
+        }
+
+        .heading h1 {
+            font-family:'Playfair Display',serif;
+            font-size:38px;
+            margin-top:8px;
+            color:var(--dark);
+        }
+
+        .heading p {
+            color:var(--muted);
+            font-size:14px;
+            margin-top:8px;
+        }
+
+        .layout {
+            display:grid;
+            grid-template-columns:260px 1fr;
+            gap:25px;
+            align-items:start;
+        }
+
+        .sidebar,.profile-card,.orders-section {
+            background:#fff;
+            border:1px solid var(--border);
+            border-radius:18px;
+            box-shadow:0 10px 35px rgba(70,91,69,.05);
+        }
+
+        .sidebar { padding:25px; }
+
+        .avatar {
+            width:65px;
+            height:65px;
+            border-radius:50%;
+            background:var(--light);
+            color:var(--dark);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:27px;
+            font-weight:800;
+            margin-bottom:16px;
+        }
+
+        .sidebar h3 { font-size:17px; margin-bottom:5px; }
+
+        .sidebar .mobile {
+            color:var(--muted);
+            font-size:13px;
+            margin-bottom:25px;
+        }
+
+        .menu-link {
+            display:block;
+            padding:13px 14px;
+            margin-top:8px;
+            border-radius:9px;
+            color:var(--dark);
+            font-size:13px;
+            font-weight:700;
+            background:#F1F6ED;
+        }
+
+        .menu-link:hover { background:var(--light); }
+
+        .logout-btn {
+            display:block;
+            width:100%;
+            margin-top:12px;
+            padding:13px 14px;
+            border:1px solid #F0D8D4;
+            border-radius:9px;
+            background:#fff;
+            color:#B45C50;
+            font-family:inherit;
+            font-size:13px;
+            font-weight:700;
+            cursor:pointer;
+            text-align:left;
+        }
+
+        .profile-card { padding:30px; }
+
+        .profile-card h2,.orders-heading h2 {
+            font-family:'Playfair Display',serif;
+            font-size:25px;
+            color:var(--dark);
+        }
+
+        .description {
+            color:var(--muted);
+            font-size:13px;
+            line-height:1.6;
+            margin:8px 0 25px;
+        }
+
+        .flash {
+            padding:13px 15px;
+            margin-bottom:20px;
+            border-radius:9px;
+            background:#F1F6ED;
+            color:var(--dark);
+            font-size:13px;
+        }
+
+        .form-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:0 20px;
+        }
+
+        .field { margin-bottom:19px; }
+        .field.full { grid-column:1/-1; }
+
+        label {
+            display:block;
+            margin-bottom:9px;
+            color:var(--dark);
+            font-size:12px;
+            font-weight:700;
+        }
+
+        input,textarea {
+            width:100%;
+            border:1px solid #DCE5D8;
+            border-radius:9px;
+            padding:14px;
+            outline:none;
+            background:#fff;
+            color:var(--text);
+            font-family:inherit;
+            font-size:14px;
+        }
+
+        input:focus,textarea:focus {
+            border-color:#829B78;
+            box-shadow:0 0 0 3px rgba(164,185,154,.15);
+        }
+
+        input:disabled {
+            background:#F1F6ED;
+            color:#71836B;
+        }
+
+        textarea { min-height:105px; resize:vertical; }
+
+        .save-btn {
+            border:none;
+            border-radius:10px;
+            padding:15px 27px;
+            background:var(--dark);
+            color:white;
+            font-family:inherit;
+            font-size:14px;
+            font-weight:700;
+            cursor:pointer;
+        }
+
+        .save-btn:hover { background:#354A35; }
+
+        .security-note {
+            margin-top:22px;
+            padding:14px;
+            border-radius:9px;
+            background:#F7F8F3;
+            color:var(--muted);
+            font-size:12px;
+            line-height:1.6;
+        }
+
+        /* ORDERS */
+
+        .orders-section {
+            margin-top:28px;
+            padding:30px;
+        }
+
+        .orders-heading {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            margin-bottom:8px;
+        }
+
+        .orders-count {
+            background:var(--light);
+            color:var(--dark);
+            padding:7px 12px;
+            border-radius:20px;
+            font-size:12px;
+            font-weight:800;
+        }
+
+        .orders-description {
+            color:var(--muted);
+            font-size:13px;
+            margin-bottom:23px;
+        }
+
+        .empty-orders {
+            padding:38px 15px;
+            text-align:center;
+            background:#F8FAF6;
+            border:1px dashed #CBD9C5;
+            border-radius:13px;
+        }
+
+        .empty-orders .icon { font-size:38px; margin-bottom:12px; }
+
+        .empty-orders h3 {
+            color:var(--dark);
+            font-size:17px;
+            margin-bottom:7px;
+        }
+
+        .empty-orders p {
+            color:var(--muted);
+            font-size:12px;
+        }
+
+        .shop-btn {
+            display:inline-block;
+            margin-top:17px;
+            padding:12px 21px;
+            background:var(--dark);
+            color:white;
+            border-radius:9px;
+            font-size:12px;
+            font-weight:700;
+        }
+
+        .order-card {
+            border:1px solid var(--border);
+            border-radius:14px;
+            margin-top:16px;
+            overflow:hidden;
+        }
+
+        .order-top {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            padding:17px 19px;
+            background:#F7F9F4;
+            border-bottom:1px solid var(--border);
+        }
+
+        .order-number small {
+            display:block;
+            color:var(--muted);
+            font-size:10px;
+            font-weight:700;
+            letter-spacing:1px;
+            margin-bottom:5px;
+        }
+
+        .order-number strong {
+            color:var(--dark);
+            font-size:14px;
+            overflow-wrap:anywhere;
+        }
+
+        .status {
+            display:inline-block;
+            padding:7px 11px;
+            border-radius:20px;
+            background:#FFF3E5;
+            color:#98642D;
+            font-size:10px;
+            font-weight:800;
+            white-space:nowrap;
+        }
+
+        .status-delivered {
+            background:#E7F4E6;
+            color:#397443;
+        }
+
+        .status-cancelled {
+            background:#FCE9E7;
+            color:#B34E43;
+        }
+
+        .order-body { padding:18px 19px; }
+
+        .order-meta {
+            display:flex;
+            flex-wrap:wrap;
+            gap:18px;
+            margin-bottom:20px;
+        }
+
+        .meta-item small {
+            display:block;
+            color:var(--muted);
+            font-size:10px;
+            margin-bottom:5px;
+        }
+
+        .meta-item strong {
+            color:var(--dark);
+            font-size:12px;
+        }
+
+        /* ORDER TRACKING TIMELINE */
+
+        .tracking-box {
+            padding:20px 16px;
+            background:#F8FAF6;
+            border:1px solid #EAF0E6;
+            border-radius:12px;
+            margin-bottom:20px;
+        }
+
+        .tracking-heading {
+            color:var(--dark);
+            font-size:13px;
+            font-weight:800;
+            margin-bottom:22px;
+        }
+
+        .tracking-steps {
+            display:flex;
+            justify-content:space-between;
+            position:relative;
+            gap:5px;
+        }
+
+        .tracking-steps::before {
+            content:"";
+            position:absolute;
+            top:13px;
+            left:10%;
+            right:10%;
+            height:3px;
+            background:#DCE6D7;
+            z-index:0;
+        }
+
+        .tracking-progress {
+            position:absolute;
+            top:13px;
+            left:10%;
+            height:3px;
+            background:var(--dark);
+            z-index:1;
+            transition:width .3s ease;
+        }
+
+        .tracking-step {
+            position:relative;
+            z-index:2;
+            width:25%;
+            text-align:center;
+        }
+
+        .step-circle {
+            width:28px;
+            height:28px;
+            border-radius:50%;
+            margin:0 auto 9px;
+            background:#E5EDE1;
+            border:2px solid #D4E0CF;
+            color:#82917D;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:11px;
+            font-weight:800;
+        }
+
+        .tracking-step.completed .step-circle,
+        .tracking-step.active .step-circle {
+            background:var(--dark);
+            border-color:var(--dark);
+            color:white;
+        }
+
+        .tracking-step span {
+            display:block;
+            color:#9AA697;
+            font-size:10px;
+            font-weight:700;
+            line-height:1.4;
+        }
+
+        .tracking-step.completed span,
+        .tracking-step.active span {
+            color:var(--dark);
+        }
+
+        .cancelled-box {
+            padding:14px;
+            margin-bottom:20px;
+            border-radius:10px;
+            background:#FCEFED;
+            color:#A84940;
+            font-size:12px;
+            font-weight:700;
+        }
+
+        .order-products {
+            display:flex;
+            flex-direction:column;
+            gap:13px;
+        }
+
+        .order-product {
+            display:flex;
+            align-items:center;
+            gap:13px;
+            padding-top:13px;
+            border-top:1px solid #EDF1E9;
+        }
+
+        .product-image {
+            width:62px;
+            height:72px;
+            flex-shrink:0;
+            border-radius:9px;
+            overflow:hidden;
+            background:var(--ivory);
+            display:grid;
+            place-items:center;
+            color:var(--sage);
+            font-weight:800;
+        }
+
+        .product-image img {
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .product-info { flex:1; min-width:0; }
+
+        .product-info h4 {
+            color:var(--dark);
+            font-size:13px;
+            line-height:1.5;
+        }
+
+        .product-info p {
+            color:var(--muted);
+            font-size:11px;
+            margin-top:4px;
+        }
+
+        .product-quantity {
+            color:var(--dark);
+            font-size:12px;
+            font-weight:700;
+            white-space:nowrap;
+        }
+
+        .order-bottom {
+            padding:15px 19px;
+            background:#FBFCF9;
+            border-top:1px solid var(--border);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+        }
+
+        .payment-info small {
+            display:block;
+            color:var(--muted);
+            font-size:10px;
+            margin-bottom:5px;
+        }
+
+        .payment-info strong {
+            color:var(--dark);
+            font-size:12px;
+        }
+
+        .order-total { text-align:right; }
+
+        .order-total small {
+            display:block;
+            color:var(--muted);
+            font-size:10px;
+            margin-bottom:4px;
+        }
+
+        .order-total strong {
+            color:var(--dark);
+            font-size:19px;
+        }
+
+        .delivery-box {
+            margin-top:15px;
+            padding:12px;
+            border-radius:9px;
+            background:#F5F8F2;
+            color:var(--muted);
+            font-size:11px;
+            line-height:1.7;
+        }
+
+        .delivery-box strong { color:var(--dark); }
+
+        .footer {
+            text-align:center;
+            padding:25px;
+            color:var(--muted);
+            font-size:11px;
+        }
+
+        @media(max-width:750px) {
+            .container { margin:30px auto; }
+            .layout { grid-template-columns:1fr; }
+            .heading h1 { font-size:32px; }
+        }
+
+        @media(max-width:500px) {
+            .topbar { padding:0 18px; }
+            .logo { font-size:23px; }
+            .profile-card,.orders-section { padding:21px 16px; }
+            .form-grid { grid-template-columns:1fr; }
+            .field.full { grid-column:auto; }
+            .order-top { align-items:flex-start; flex-direction:column; }
+            .orders-heading { align-items:flex-start; }
+            .order-body { padding:15px 13px; }
+            .order-bottom { padding:14px 13px; }
+            .tracking-box { padding:16px 8px; }
+            .tracking-step span { font-size:9px; }
+            .step-circle { width:25px; height:25px; }
+            .tracking-steps::before,.tracking-progress { top:12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{{ url_for('home') }}" class="logo">GEN<span>FIT</span></a>
+    <a href="{{ url_for('home') }}" class="home-link">Continue Shopping →</a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <small>GenFit Customer</small>
+        <h1>My Account</h1>
+        <p>Manage your profile, orders and delivery address.</p>
+    </div>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="avatar">
+                {{ (customer.get('first_name') or 'G')[0]|upper }}
+            </div>
+
+            <h3>
+                {% if customer.get('first_name') %}
+                    {{ customer.get('first_name') }} {{ customer.get('last_name', '') }}
+                {% else %}
+                    Welcome to GenFit
+                {% endif %}
+            </h3>
+
+            <p class="mobile">+91 {{ customer.get('mobile', '') }}</p>
+
+            <a href="#profile" class="menu-link">My Profile</a>
+            <a href="#my-orders" class="menu-link">My Orders</a>
+            <a href="{{ url_for('wishlist') }}" class="menu-link">My Wishlist</a>
+
+            <form method="POST" action="/account/logout"
+                  onsubmit="return confirm('Are you sure you want to logout?');">
+                <button type="submit" class="logout-btn">↪ Logout</button>
+            </form>
+
+        </aside>
+
+        <section class="profile-card" id="profile">
+
+            <h2>Personal Information</h2>
+
+            <p class="description">
+                Keep your details updated for a smoother shopping
+                and checkout experience.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('account') }}">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="first_name">First Name *</label>
+                        <input type="text" id="first_name" name="first_name"
+                               value="{{ customer.get('first_name', '') }}"
+                               maxlength="50" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="last_name">Last Name *</label>
+                        <input type="text" id="last_name" name="last_name"
+                               value="{{ customer.get('last_name', '') }}"
+                               maxlength="50" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile"
+                               value="{{ customer.get('mobile', '') }}" disabled>
+                    </div>
+
+                    <div class="field full">
+                        <label for="address">Full Address *</label>
+                        <textarea id="address" name="address"
+                                  maxlength="500" required>{{ customer.get('address', '') }}</textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city"
+                               value="{{ customer.get('city', '') }}"
+                               maxlength="80" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="state">State *</label>
+                        <input type="text" id="state" name="state"
+                               value="{{ customer.get('state', '') }}"
+                               maxlength="80" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="pincode">PIN Code *</label>
+                        <input type="text" id="pincode" name="pincode"
+                               value="{{ customer.get('pincode', '') }}"
+                               maxlength="6" pattern="[0-9]{6}"
+                               inputmode="numeric" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-btn">Save Profile →</button>
+
+            </form>
+
+            <div class="security-note">
+                🔒 Your mobile number is linked to your account and
+                cannot be changed from this page.
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- MY ORDERS -->
+
+    <section class="orders-section" id="my-orders">
+
+        <div class="orders-heading">
+            <h2>My Orders</h2>
+            <span class="orders-count">{{ orders|length }} Orders</span>
+        </div>
+
+        <p class="orders-description">
+            Track your purchases and check your payment status.
+        </p>
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+                {% set order_status = (order.get('order_status', 'Confirmed')|string|lower|trim) %}
+                {% set stage_map = {
+                    'confirmed': 0,
+                    'processing': 1,
+                    'shipped': 2,
+                    'out for delivery': 2,
+                    'delivered': 3
+                } %}
+                {% set current_stage = stage_map.get(order_status, 0) %}
+                {% set progress_map = {0: 0, 1: 33.33, 2: 66.66, 3: 100} %}
+
+                <div class="order-card">
+
+                    <div class="order-top">
+
+                        <div class="order-number">
+                            <small>ORDER ID</small>
+                            <strong>{{ order.get('order_id', 'N/A') }}</strong>
+                        </div>
+
+                        <span class="status
+                            {% if order_status == 'delivered' %}status-delivered
+                            {% elif order_status == 'cancelled' %}status-cancelled
+                            {% endif %}">
+                            {{ order.get('order_status', 'Confirmed') }}
+                        </span>
+
+                    </div>
+
+                    <div class="order-body">
+
+                        <div class="order-meta">
+
+                            <div class="meta-item">
+                                <small>ORDER DATE</small>
+                                <strong>{{ order.get('created_at', 'N/A') }}</strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>PAYMENT STATUS</small>
+                                <strong>{{ order.get('payment_status', 'Pending') }}</strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <small>PAYMENT METHOD</small>
+                                <strong>{{ order.get('payment_method', 'N/A') }}</strong>
+                            </div>
+
+                        </div>
+
+                        {% if order_status == 'cancelled' %}
+
+                            <div class="cancelled-box">
+                                ✕ This order has been cancelled.
+                            </div>
+
+                        {% else %}
+
+                            <div class="tracking-box">
+
+                                <div class="tracking-heading">
+                                    📦 Order Tracking
+                                </div>
+
+                                <div class="tracking-steps">
+
+                                    <div class="tracking-progress"
+                                         style="width:{{ progress_map.get(current_stage, 0) }}%;"></div>
+
+                                    {% set steps = ['Confirmed', 'Processing', 'Shipped', 'Delivered'] %}
+
+                                    {% for step in steps %}
+
+                                        <div class="tracking-step
+                                            {% if loop.index0 < current_stage %}completed
+                                            {% elif loop.index0 == current_stage %}active
+                                            {% endif %}">
+
+                                            <div class="step-circle">
+                                                {% if loop.index0 < current_stage %}
+                                                    ✓
+                                                {% elif loop.index0 == current_stage %}
+                                                    ●
+                                                {% else %}
+                                                    {{ loop.index }}
+                                                {% endif %}
+                                            </div>
+
+                                            <span>{{ step }}</span>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="order-products">
+
+                            {% for item in order.get('items', []) %}
+
+                                <div class="order-product">
+
+                                    <div class="product-image">
+
+                                        {% set product_image = item.get('image', '') %}
+
+                                        {% if product_image %}
+                                            {% if product_image.startswith('http') or product_image.startswith('/') %}
+                                                <img src="{{ product_image }}" alt="{{ item.get('name', 'Product') }}">
+                                            {% elif product_image.startswith('static/') %}
+                                                <img src="/{{ product_image }}" alt="{{ item.get('name', 'Product') }}">
+                                            {% elif product_image.startswith('uploads/') %}
+                                                <img src="/static/{{ product_image }}" alt="{{ item.get('name', 'Product') }}">
+                                            {% else %}
+                                                <img src="/static/uploads/{{ product_image }}" alt="{{ item.get('name', 'Product') }}">
+                                            {% endif %}
+                                        {% else %}
+                                            GF
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="product-info">
+
+                                        <h4>{{ item.get('name', 'GenFit Product') }}</h4>
+
+                                        {% if item.get('color') %}
+                                            <p>Colour: {{ item.get('color') }}</p>
+                                        {% endif %}
+
+                                        {% if item.get('size') %}
+                                            <p>Size: {{ item.get('size') }}</p>
+                                        {% endif %}
+
+                                        <p>Price: ₹{{ item.get('price', 0) }}</p>
+
+                                    </div>
+
+                                    <div class="product-quantity">
+                                        × {{ item.get('quantity', 1) }}
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% set delivery = order.get('address', {}) %}
+
+                        {% if delivery %}
+                            <div class="delivery-box">
+                                <strong>Delivery Address</strong><br>
+                                {{ delivery.get('firstName', delivery.get('first_name', '')) }}
+                                {{ delivery.get('lastName', delivery.get('last_name', '')) }}<br>
+                                {{ delivery.get('address', '') }}<br>
+                                {{ delivery.get('city', '') }},
+                                {{ delivery.get('state', '') }}
+                                - {{ delivery.get('pincode', '') }}<br>
+                                Mobile: {{ delivery.get('mobile', '') }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="order-bottom">
+
+                        <div class="payment-info">
+                            <small>PAYMENT</small>
+                            <strong>{{ order.get('payment_status', 'Pending') }}</strong>
+                        </div>
+
+                        <div class="order-total">
+                            <small>ORDER TOTAL</small>
+                            <strong>₹{{ order.get('total', 0) }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-orders">
+                <div class="icon">🛍️</div>
+                <h3>No Orders Yet</h3>
+                <p>Your orders will appear here after you place an order.</p>
+                <a href="{{ url_for('home') }}" class="shop-btn">
+                    Start Shopping →
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 GENFIT. ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>

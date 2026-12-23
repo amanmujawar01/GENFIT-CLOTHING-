@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+
+    <title>Contact Us | GenFit</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        :root {
+            --contact-cream: #FAF9F3;
+            --contact-sage: #E3EBDD;
+            --contact-mint: #C5D8C0;
+            --contact-green: #465B45;
+            --contact-dark: #29211D;
+            --contact-muted: #77776C;
+            --contact-border: rgba(70, 91, 69, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--contact-cream);
+            color: var(--contact-dark);
+            font-family: Arial, sans-serif;
+        }
+
+        /* =====================================
+           CONTACT SECTION
+        ===================================== */
+
+        .contact-section {
+            padding: 18px 7% 60px;
+            min-height: 80vh;
+
+            background:
+                radial-gradient(
+                    circle at 5% 10%,
+                    rgba(197, 216, 192, 0.35),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 95% 85%,
+                    rgba(227, 235, 221, 0.7),
+                    transparent 35%
+                ),
+                var(--contact-cream);
+        }
+
+        /* =====================================
+           HOME BUTTON
+        ===================================== */
+
+        .collection-navigation {
+            margin-bottom: 18px;
+        }
+
+        .nav-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 19px;
+
+            background: transparent !important;
+            color: var(--contact-green) !important;
+
+            border: 1px solid var(--contact-green);
+            border-radius: 12px;
+
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .nav-back-btn:hover {
+            background: transparent !important;
+            color: var(--contact-green) !important;
+
+            border-color: var(--contact-dark);
+
+            transform: translateX(-4px);
+
+            box-shadow:
+                0 5px 15px rgba(70, 91, 69, 0.10);
+        }
+
+        /* =====================================
+           HEADING
+        ===================================== */
+
+        .contact-heading {
+            text-align: center;
+            max-width: 680px;
+
+            margin: 0 auto 32px;
+
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .contact-heading h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 800;
+
+            color: var(--contact-green);
+
+            margin: 0 0 17px;
+            letter-spacing: -1.5px;
+        }
+
+        .contact-heading h1::after {
+            content: "";
+
+            display: block;
+
+            width: 65px;
+            height: 4px;
+
+            margin: 17px auto 0;
+
+            border-radius: 10px;
+
+            background: var(--contact-green);
+
+            animation: lineGrow 0.9s ease both;
+        }
+
+        .contact-heading p {
+            color: var(--contact-muted);
+
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           MAIN CONTAINER
+        ===================================== */
+
+        .contact-container {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 0.9fr 1.1fr;
+
+            gap: 28px;
+
+            align-items: stretch;
+        }
+
+        /* =====================================
+           CONTACT INFORMATION
+        ===================================== */
+
+        .contact-information {
+            padding: 42px 35px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #465B45,
+                    #344634
+                );
+
+            color: white;
+
+            box-shadow:
+                0 18px 45px rgba(52, 70, 52, 0.16);
+
+            animation: fadeUp 0.9s ease 0.1s both;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-information::before {
+            content: "";
+
+            position: absolute;
+
+            width: 240px;
+            height: 240px;
+
+            right: -100px;
+            top: -100px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            box-shadow:
+                0 0 0 25px rgba(255,255,255,0.025),
+                0 0 0 50px rgba(255,255,255,0.02);
+
+            pointer-events: none;
+        }
+
+        .contact-information h2 {
+            font-size: 27px;
+            margin: 0 0 15px;
+        }
+
+        .contact-information > p {
+            color: rgba(255,255,255,0.75);
+
+            line-height: 1.8;
+            font-size: 14px;
+
+            margin-bottom: 32px;
+        }
+
+        .contact-detail {
+            position: relative;
+            z-index: 1;
+
+            padding: 17px 18px;
+            margin-top: 16px;
+
+            border: 1px solid rgba(255,255,255,0.14);
+
+            border-radius: 15px;
+
+            background: rgba(255,255,255,0.07);
+
+            transition: all 0.3s ease;
+        }
+
+        .contact-detail:hover {
+            transform: translateX(7px);
+
+            background: rgba(255,255,255,0.13);
+
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .contact-detail h3 {
+            font-size: 15px;
+
+            margin: 0 0 9px;
+
+            color: #E3EBDD;
+        }
+
+        .contact-detail p {
+            font-size: 14px;
+            line-height: 1.6;
+
+            color: rgba(255,255,255,0.85);
+
+            margin: 4px 0;
+
+            overflow-wrap: anywhere;
+        }
+
+        .contact-detail a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-detail a:hover {
+            text-decoration: underline;
+        }
+
+        /* =====================================
+           CONTACT FORM
+        ===================================== */
+
+        .contact-form-container {
+            padding: 42px 38px;
+
+            border-radius: 25px;
+
+            background: white;
+
+            border: 1px solid var(--contact-border);
+
+            box-shadow:
+                0 18px 45px rgba(41, 33, 29, 0.07);
+
+            animation: fadeUp 0.9s ease 0.2s both;
+        }
+
+        .contact-form-container h2 {
+            font-size: 27px;
+
+            color: var(--contact-green);
+
+            margin: 0 0 10px;
+        }
+
+        .contact-form-container > p {
+            color: var(--contact-muted);
+
+            font-size: 14px;
+            line-height: 1.7;
+
+            margin-bottom: 30px;
+        }
+
+        /* =====================================
+           FORM FIELDS
+        ===================================== */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            color: var(--contact-dark);
+
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+
+            padding: 15px 16px;
+
+            border: 1px solid #E2E6DD;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            background: #FAFBF8;
+
+            color: var(--contact-dark);
+
+            font-size: 14px;
+            font-family: inherit;
+
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            min-height: 135px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--contact-green);
+
+            background: white;
+
+            box-shadow:
+                0 0 0 4px rgba(70, 91, 69, 0.09);
+
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #A3A69D;
+        }
+
+        /* =====================================
+           SUBMIT BUTTON
+        ===================================== */
+
+        .contact-submit-btn {
+            width: 100%;
+
+            padding: 16px 20px;
+
+            border: 1px solid var(--contact-green);
+
+            border-radius: 12px;
+
+            background: var(--contact-green);
+
+            color: white;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            position: relative;
+            overflow: hidden;
+
+            transition: all 0.3s ease;
+        }
+
+        .contact-submit-btn::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -120%;
+
+            width: 65%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    transparent,
+                    rgba(255,255,255,0.3),
+                    transparent
+                );
+
+            transform: skewX(-20deg);
+
+            transition: left 0.65s ease;
+        }
+
+        .contact-submit-btn:hover::before {
+            left: 150%;
+        }
+
+        .contact-submit-btn:hover {
+            background: #344634;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 22px rgba(70, 91, 69, 0.22);
+        }
+
+        .contact-submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* =====================================
+           SUCCESS / ERROR
+        ===================================== */
+
+        .success-message,
+        .error-message {
+            padding: 14px 16px;
+
+            border-radius: 11px;
+
+            margin-bottom: 22px;
+
+            font-size: 14px;
+            line-height: 1.6;
+
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .success-message {
+            background: #EAF4E7;
+
+            color: #315D32;
+
+            border: 1px solid #C5DDBD;
+        }
+
+        .error-message {
+            background: #FFF0EE;
+
+            color: #A33B32;
+
+            border: 1px solid #F0C5C0;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .site-footer {
+            padding: 25px 15px;
+
+            text-align: center;
+
+            background: #344634;
+
+            color: rgba(255,255,255,0.8);
+
+            font-size: 13px;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        /* =====================================
+           ANIMATIONS
+        ===================================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lineGrow {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 65px;
+            }
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .contact-section {
+                padding: 15px 5% 60px;
+            }
+
+            .contact-heading {
+                margin-bottom: 25px;
+            }
+
+            .contact-heading p {
+                font-size: 14px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-information,
+            .contact-form-container {
+                padding: 30px 23px;
+                border-radius: 20px;
+            }
+
+            .contact-information h2,
+            .contact-form-container h2 {
+                font-size: 23px;
+            }
+        }
+
+        /* =====================================
+           REDUCE MOTION
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         PREMIUM GENFIT NAVBAR
+    ====================================== -->
+
+    {% include 'includes/navbar.html' %}
+
+
+    <!-- =====================================
+         CONTACT SECTION
+    ====================================== -->
+
+    <section class="contact-section">
+
+        <!-- HOME BUTTON -->
+
+        <div class="collection-navigation">
+
+            <a href="{{ url_for('home') }}"
+               class="nav-back-btn">
+
+                ← Home
+
+            </a>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <div class="contact-heading">
+
+            <h1>Let's Connect.</h1>
+
+            <p>
+                Have questions? We're always here to help.
+                Your experience matters to us. Connect with GenFit anytime.
+            </p>
+
+        </div>
+
+
+        <!-- MAIN CONTAINER -->
+
+        <div class="contact-container">
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-information">
+
+                <h2>Get In Touch</h2>
+
+                <p>
+                    Feel free to contact GenFit for any questions
+                    related to products, orders or services.
+                    We're happy to hear from you.
+                </p>
+
+
+                <div class="contact-detail">
+
+                    <h3>📞 Contact Number</h3>
+
+                    <p>
+                        <a href="tel:+910000000000">
+                            +91 00000 00000
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <h3>✉️ Email Address</h3>
+
+                    <p>
+                        <a href="mailto:genfit.demo@example.com">
+                            genfit.demo@example.com
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <h3>🕒 Working Hours</h3>
+
+                    <p>24/7 Available</p>
+
+                    <p>
+                        We are available to assist you anytime.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <h3>Our Brand</h3>
+
+                    <p>GenFit Fashion Store</p>
+
+                    <p>
+                        📸 Instagram:
+
+                        <a href="https://www.instagram.com/genfit.official/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            @genfit.official ↗
+
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form-container">
+
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    We'd love to hear from you. Send us your questions
+                    and our team will get back to you.
+                </p>
+
+
+                <!-- SUCCESS MESSAGE -->
+
+                {% if success %}
+
+                    <div class="success-message">
+                        {{ success }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ERROR MESSAGE -->
+
+                {% if error %}
+
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- FORM -->
+
+                <form action="{{ url_for('contact') }}"
+                      method="POST">
+
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Your Name
+                        </label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Enter your full name"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Mobile Number
+                        </label>
+
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               placeholder="Enter 10-digit mobile number"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               title="Enter a valid 10-digit mobile number"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="subject">
+                            Subject / Your Question
+                        </label>
+
+                        <textarea id="subject"
+                                  name="subject"
+                                  rows="5"
+                                  placeholder="Write your question here..."
+                                  required></textarea>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="contact-submit-btn">
+
+                        Send Message →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <p>
+            © 2026 GenFit. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ADMIN SHORTCUT -->
+
+    <script src="{{ url_for('static', filename='js/admin-shortcut.js') }}"></script>
+
+</body>
+</html>

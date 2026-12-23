@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+    <title>Edit Product - GenFit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #E8DCC8;
+            color: #4B3328;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #F8F4EC;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #806653;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 20px;
+            background: white;
+            border: 1px solid #E4D3BE;
+            border-radius: 10px;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #E8DCC8;
+            color: #465B45;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #B99B7B;
+            border-radius: 7px;
+            background: #fff;
+            font-size: 15px;
+            color: #29211D;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #B99B7B;
+            border-color: #4B3328;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .hint {
+            color: #806653;
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .price-preview {
+            margin-top: 12px;
+            padding: 12px;
+            background: #F8F4EC;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .variant-card {
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #C5D8C0;
+            background: #FAFCF9;
+            border-radius: 12px;
+        }
+
+        .variant-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .variant-heading h4 {
+            margin: 0;
+            color: #465B45;
+            font-size: 17px;
+        }
+
+        .variant-number {
+            background: #E3EBDD;
+            padding: 6px 10px;
+            border-radius: 20px;
+            margin-right: 7px;
+            font-size: 12px;
+        }
+
+        .variant-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .color-row {
+            display: flex;
+            gap: 9px;
+        }
+
+        .color-picker {
+            width: 55px;
+            min-width: 55px;
+            height: 43px;
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .size-option {
+            border: 1px solid #B99B7B;
+            border-radius: 8px;
+            padding: 10px 5px;
+            text-align: center;
+            background: white;
+        }
+
+        .size-option label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .size-option input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stock-item {
+            background: #F8F4EC;
+            padding: 10px;
+            border-radius: 8px;
+            min-width: 0;
+        }
+
+        .stock-item label {
+            margin-top: 0;
+            font-size: 12px;
+        }
+
+        .stock-item input {
+            padding: 9px;
+        }
+
+        .upload-box {
+            padding: 18px;
+            background: #F8F4EC;
+            border: 2px dashed #B99B7B;
+            border-radius: 10px;
+        }
+
+        .upload-box input {
+            border: none;
+            background: transparent;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .image-card {
+            min-width: 0;
+            padding: 9px;
+            background: white;
+            border: 1px solid #D9DED5;
+            border-radius: 9px;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 7px;
+            display: block;
+        }
+
+        .image-name {
+            font-size: 11px;
+            word-break: break-word;
+            margin: 8px 0;
+        }
+
+        .main-image-tag {
+            display: inline-block;
+            background: #465B45;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-bottom: 7px;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .image-actions button {
+            flex: 1;
+            min-width: 40px;
+            padding: 7px 4px;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .move-btn {
+            background: #E3EBDD;
+            color: #465B45;
+        }
+
+        .remove-image-btn,
+        .remove-variant-btn {
+            background: #FBE5E1;
+            color: #A33C30;
+        }
+
+        .remove-variant-btn {
+            border: none;
+            border-radius: 7px;
+            padding: 10px 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-variant-btn {
+            width: 100%;
+            padding: 14px;
+            background: #E3EBDD;
+            color: #465B45;
+            border: 2px dashed #8BA486;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-variant-btn:hover {
+            background: #C5D8C0;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .toggle-row input {
+            width: 20px;
+            height: 20px;
+            accent-color: #465B45;
+        }
+
+        .toggle-row label {
+            margin: 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #465B45;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #344A34;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #4B3328;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            text-align: center;
+            color: #B3261E;
+            margin: 10px 0;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .row,
+            .variant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .size-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stock-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .variant-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>♛ Edit Product</h1>
+    <p class="subtitle">Manage and update your GenFit product.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          id="editProductForm">
+
+        <div class="section">
+            <h3>1. Basic Information</h3>
+
+            <label>Product Name *</label>
+            <input type="text" name="name"
+                   value="{{ product.name }}" required>
+
+            <div class="row">
+                <div>
+                    <label>Category *</label>
+                    <select name="category" required>
+                        {% for category in categories %}
+                            <option value="{{ category }}"
+                                {% if product.category == category %}selected{% endif %}>
+                                {{ category }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="">Select Gender</option>
+                        {% for gender in ["Men", "Women", "Unisex"] %}
+                            <option value="{{ gender }}"
+                                {% if product.gender == gender %}selected{% endif %}>
+                                {{ gender }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>Brand</label>
+                    <input type="text" name="brand"
+                           value="{{ product.brand or '' }}">
+                </div>
+            </div>
+
+            <label>Product Description</label>
+            <textarea name="description">{{ product.description or '' }}</textarea>
+        </div>
+
+        <div class="section">
+            <h3>2. Product Pricing</h3>
+
+            <div class="row">
+                <div>
+                    <label>MRP (₹) *</label>
+                    <input type="number" name="mrp" id="mrp"
+                           min="0.01" step="0.01"
+                           value="{{ product.mrp or product.price }}"
+                           required>
+                </div>
+
+                <div>
+                    <label>Discount (%)</label>
+                    <input type="number" name="discount" id="discount"
+                           min="0" max="100" step="0.01"
+                           value="{{ product.discount or 0 }}">
+                </div>
+            </div>
+
+            <div class="price-preview" id="pricePreview">
+                Selling Price: ₹{{ product.selling_price or product.price }}
+            </div>
+
+            <p class="hint">
+                Selling price automatically calculates from MRP and discount.
+            </p>
+        </div>
+
+        <div class="section">
+            <h3>3. Colour Variants, Sizes & Inventory</h3>
+
+            <p class="hint">
+                Manage each colour separately. Every colour can have
+                its own images, sizes and stock.
+            </p>
+
+            <div id="variantsContainer"></div>
+
+            <button type="button"
+                    class="add-variant-btn"
+                    id="addVariantBtn">
+                + Add Another Colour
+            </button>
+
+            <input type="hidden"
+                   name="variants_json"
+                   id="variantsJson">
+        </div>
+
+        <div class="section">
+            <h3>4. Product Rating</h3>
+
+            <div class="row">
+                <div>
+                    <label>Rating (0–5)</label>
+                    <input type="number" name="rating"
+                           min="0" max="5" step="0.1"
+                           value="{{ product.rating or 0 }}">
+                </div>
+
+                <div>
+                    <label>Review Count</label>
+                    <input type="number" name="review_count"
+                           min="0" step="1"
+                           value="{{ product.review_count or 0 }}">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>5. Homepage Visibility</h3>
+
+            <div class="toggle-row">
+                <input type="checkbox"
+                       name="is_new_arrival"
+                       value="true"
+                       id="newArrival"
+                       {% if product.is_new_arrival %}checked{% endif %}>
+
+                <label for="newArrival">
+                    Show this product in New Arrivals
+                </label>
+            </div>
+
+            <p class="hint">
+                ON = Product appears in homepage New Arrivals.
+                OFF = Product remains available in its category.
+            </p>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Update Product
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('admin') }}" class="back-btn">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+<script>
+"use strict";
+
+const AVAILABLE_SIZES = ["S", "M", "L", "XL", "XXL"];
+
+const variantsContainer = document.getElementById("variantsContainer");
+const variantsJson = document.getElementById("variantsJson");
+const form = document.getElementById("editProductForm");
+
+let variantCounter = 0;
+
+const initialVariants = {{ product.variants | tojson }};
+
+
+// =====================================================
+// PRICE CALCULATION
+// =====================================================
+
+const mrpInput = document.getElementById("mrp");
+const discountInput = document.getElementById("discount");
+
+function calculatePrice() {
+    const mrp = Math.max(0, Number(mrpInput.value) || 0);
+
+    const discount = Math.min(
+        100,
+        Math.max(0, Number(discountInput.value) || 0)
+    );
+
+    const sellingPrice = mrp - (mrp * discount / 100);
+
+    document.getElementById("pricePreview").textContent =
+        "Selling Price: ₹" + sellingPrice.toFixed(2);
+}
+
+mrpInput.addEventListener("input", calculatePrice);
+discountInput.addEventListener("input", calculatePrice);
+
+calculatePrice();
+
+
+// =====================================================
+// FILE INPUT SYNCHRONIZATION
+// =====================================================
+
+function syncFileInput(card) {
+    const input = card.querySelector(".variant-images");
+    const transfer = new DataTransfer();
+
+    (card._imageItems || []).forEach(item => {
+        if (item.type === "new") {
+            transfer.items.add(item.file);
+        }
+    });
+
+    input.files = transfer.files;
+}
+
+
+// =====================================================
+// CREATE VARIANT CARD
+// =====================================================
+
+function createVariant(data = {}) {
+
+    const index = variantCounter++;
+
+    const card = document.createElement("div");
+
+    card.className = "variant-card";
+
+    // Preserve the existing backend variant ID.
+    card.dataset.variantId = data.id || "";
+
+    card.innerHTML = `
+        <div class="variant-heading">
+
+            <h4>
+                <span class="variant-number">Colour</span>
+                Variant
+            </h4>
+
+            <button type="button"
+                    class="remove-variant-btn"
+                    data-action="remove-variant">
+                Remove Colour
+            </button>
+
+        </div>
+
+        <div class="variant-grid">
+
+            <div>
+                <label>Colour Name *</label>
+
+                <input type="text"
+                       class="variant-color"
+                       placeholder="Example: Chocolate Brown"
+                       required>
+            </div>
+
+            <div>
+                <label>Colour Code *</label>
+
+                <div class="color-row">
+
+                    <input type="color"
+                           class="color-picker"
+                           value="#654321">
+
+                    <input type="text"
+                           class="color-text"
+                           value="#654321"
+                           maxlength="7"
+                           required>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div style="margin-top:20px;">
+
+            <label>Available Sizes *</label>
+
+            <div class="size-grid">
+
+                ${AVAILABLE_SIZES.map(size => `
+                    <div class="size-option">
+                        <label>
+                            <input type="checkbox"
+                                   class="size-checkbox"
+                                   value="${size}">
+                            ${size}
+                        </label>
+                    </div>
+                `).join("")}
+
+            </div>
+
+            <div class="stock-grid"></div>
+
+            <p class="hint">
+                Select sizes and enter the available stock for each size.
+            </p>
+
+        </div>
+
+        <div style="margin-top:22px;">
+
+            <label>Product Images *</label>
+
+            <div class="upload-box">
+
+                <strong>Upload additional images</strong>
+
+                <p class="hint">
+                    Existing images are kept automatically.
+                    Select images from your laptop to add more.
+                    You can reorder or remove images below.
+                </p>
+
+                <input type="file"
+                       class="variant-images"
+                       accept="image/png,image/jpeg,image/webp"
+                       multiple>
+
+            </div>
+
+            <div class="image-gallery"></div>
+
+        </div>
+    `;
+
+    variantsContainer.appendChild(card);
+
+    card.querySelector(".variant-color").value =
+        data.color || "";
+
+    const hex = /^#[0-9a-fA-F]{6}$/.test(data.color_hex || "")
+        ? data.color_hex
+        : "#654321";
+
+    card.querySelector(".color-picker").value = hex;
+    card.querySelector(".color-text").value = hex;
+
+    card.querySelectorAll(".size-checkbox").forEach(checkbox => {
+
+        checkbox.checked = Array.isArray(data.sizes)
+            ? data.sizes.includes(checkbox.value)
+            : false;
+
+        checkbox.addEventListener("change", () => {
+            updateStockFields(card);
+        });
+    });
+
+    const picker = card.querySelector(".color-picker");
+    const colorText = card.querySelector(".color-text");
+
+    picker.addEventListener("input", () => {
+        colorText.value = picker.value;
+    });
+
+    colorText.addEventListener("input", () => {
+        if (/^#[0-9a-fA-F]{6}$/.test(colorText.value)) {
+            picker.value = colorText.value;
+        }
+    });
+
+    // Keep existing images in their original order.
+    card._imageItems = (data.images || []).map(filename => ({
+        type: "existing",
+        filename: filename
+    }));
+
+    // New laptop uploads are appended to the same ordered image list.
+    const fileInput = card.querySelector(".variant-images");
+
+    fileInput.addEventListener("change", () => {
+
+        const selectedFiles = Array.from(fileInput.files || []);
+
+        const allowedExtensions = /\.(png|jpe?g|webp)$/i;
+
+        for (const file of selectedFiles) {
+            if (!allowedExtensions.test(file.name)) {
+                alert("Only PNG, JPG, JPEG and WEBP images are allowed.");
+                fileInput.value = "";
+                return;
+            }
+        }
+
+        selectedFiles.forEach(file => {
+            card._imageItems.push({
+                type: "new",
+                file: file
+            });
+        });
+
+        syncFileInput(card);
+        renderImages(card);
+    });
+
+    updateStockFields(card, data.size_stock || {});
+    renderImages(card);
+    updateVariantNumbers();
+
+    return card;
+}
+
+
+// =====================================================
+// SIZE-WISE STOCK
+// =====================================================
+
+function updateStockFields(card, previousStock = null) {
+
+    const stockGrid = card.querySelector(".stock-grid");
+
+    const selectedSizes = [
+        ...card.querySelectorAll(".size-checkbox:checked")
+    ].map(input => input.value);
+
+    const oldValues = {};
+
+    card.querySelectorAll(".stock-input").forEach(input => {
+        oldValues[input.dataset.size] = input.value;
+    });
+
+    stockGrid.innerHTML = "";
+
+    selectedSizes.forEach(size => {
+
+        const stockItem = document.createElement("div");
+        stockItem.className = "stock-item";
+
+        const label = document.createElement("label");
+        label.textContent = size + " Size Stock *";
+
+        const input = document.createElement("input");
+
+        input.type = "number";
+        input.min = "0";
+        input.step = "1";
+        input.required = true;
+        input.className = "stock-input";
+        input.dataset.size = size;
+
+        const initialValue = previousStock &&
+            previousStock[size] !== undefined
+                ? previousStock[size]
+                : oldValues[size];
+
+        input.value = initialValue !== undefined
+            ? initialValue
+            : 0;
+
+        stockItem.appendChild(label);
+        stockItem.appendChild(input);
+
+        stockGrid.appendChild(stockItem);
+    });
+}
+
+
+// =====================================================
+// RENDER IMAGE GALLERY
+// =====================================================
+
+function renderImages(card) {
+
+    const gallery = card.querySelector(".image-gallery");
+
+    gallery.innerHTML = "";
+
+    const items = card._imageItems || [];
+
+    items.forEach((item, index) => {
+
+        const imageCard = document.createElement("div");
+        imageCard.className = "image-card";
+
+        const image = document.createElement("img");
+
+        if (item.type === "existing") {
+
+            if (
+                item.filename.startsWith("http://") ||
+                item.filename.startsWith("https://")
+            ) {
+                image.src = item.filename;
+            } else {
+                image.src =
+                    "/static/uploads/" + encodeURIComponent(item.filename);
+            }
+
+            image.alt = item.filename;
+
+        } else {
+
+            const objectUrl = URL.createObjectURL(item.file);
+
+            image.src = objectUrl;
+            image.alt = item.file.name;
+
+            image.onload = () => URL.revokeObjectURL(objectUrl);
+            image.onerror = () => URL.revokeObjectURL(objectUrl);
+        }
+
+        imageCard.appendChild(image);
+
+        if (index === 0) {
+
+            const mainTag = document.createElement("span");
+
+            mainTag.className = "main-image-tag";
+            mainTag.textContent = "MAIN IMAGE";
+
+            imageCard.appendChild(mainTag);
+        }
+
+        const filename = document.createElement("div");
+
+        filename.className = "image-name";
+
+        filename.textContent = item.type === "existing"
+            ? item.filename
+            : item.file.name;
+
+        imageCard.appendChild(filename);
+
+        const actions = document.createElement("div");
+        actions.className = "image-actions";
+
+        const left = document.createElement("button");
+
+        left.type = "button";
+        left.className = "move-btn";
+        left.textContent = "← Left";
+        left.disabled = index === 0;
+
+        left.addEventListener("click", () => {
+            moveImage(card, index, index - 1);
+        });
+
+        const right = document.createElement("button");
+
+        right.type = "button";
+        right.className = "move-btn";
+        right.textContent = "Right →";
+        right.disabled = index === items.length - 1;
+
+        right.addEventListener("click", () => {
+            moveImage(card, index, index + 1);
+        });
+
+        const remove = document.createElement("button");
+
+        remove.type = "button";
+        remove.className = "remove-image-btn";
+        remove.textContent = "Remove";
+
+        remove.addEventListener("click", () => {
+            removeImage(card, index);
+        });
+
+        actions.appendChild(left);
+        actions.appendChild(right);
+        actions.appendChild(remove);
+
+        imageCard.appendChild(actions);
+        gallery.appendChild(imageCard);
+    });
+}
+
+
+// =====================================================
+// REORDER IMAGES
+// =====================================================
+
+function moveImage(card, oldIndex, newIndex) {
+
+    const items = card._imageItems || [];
+
+    if (
+        newIndex < 0 ||
+        newIndex >= items.length
+    ) {
+        return;
+    }
+
+    const movedItem = items.splice(oldIndex, 1)[0];
+
+    items.splice(newIndex, 0, movedItem);
+
+    card._imageItems = items;
+
+    syncFileInput(card);
+    renderImages(card);
+}
+
+
+// =====================================================
+// REMOVE IMAGE
+// =====================================================
+
+function removeImage(card, index) {
+
+    const items = card._imageItems || [];
+
+    if (items.length <= 1) {
+        alert("At least one image is required for each colour.");
+        return;
+    }
+
+    items.splice(index, 1);
+
+    card._imageItems = items;
+
+    syncFileInput(card);
+    renderImages(card);
+}
+
+
+// =====================================================
+// ADD / REMOVE COLOUR
+// =====================================================
+
+function updateVariantNumbers() {
+
+    [...variantsContainer.children].forEach((card, index) => {
+
+        card.querySelector(".variant-number").textContent =
+            "Colour " + (index + 1);
+    });
+}
+
+
+document.getElementById("addVariantBtn").addEventListener(
+    "click",
+    () => createVariant()
+);
+
+
+variantsContainer.addEventListener("click", event => {
+
+    const button = event.target.closest(
+        '[data-action="remove-variant"]'
+    );
+
+    if (!button) return;
+
+    if (variantsContainer.children.length <= 1) {
+        alert("At least one colour variant is required.");
+        return;
+    }
+
+    button.closest(".variant-card").remove();
+
+    updateVariantNumbers();
+});
+
+
+// =====================================================
+// BUILD VARIANT DATA FOR FLASK
+// =====================================================
+
+function buildVariantsData() {
+
+    const cards = [...variantsContainer.children];
+
+    if (!cards.length) {
+        throw new Error("At least one colour variant is required.");
+    }
+
+    const result = [];
+    const colorNames = new Set();
+
+    cards.forEach((card, index) => {
+
+        const color = card.querySelector(".variant-color")
+            .value.trim();
+
+        const colorHex = card.querySelector(".color-text")
+            .value.trim();
+
+        if (!color) {
+            throw new Error("Enter colour name for Colour " + (index + 1));
+        }
+
+        if (!/^#[0-9a-fA-F]{6}$/.test(colorHex)) {
+            throw new Error("Enter a valid colour code for " + color);
+        }
+
+        if (colorNames.has(color.toLowerCase())) {
+            throw new Error("Duplicate colour: " + color);
+        }
+
+        colorNames.add(color.toLowerCase());
+
+        const sizes = [
+            ...card.querySelectorAll(".size-checkbox:checked")
+        ].map(input => input.value);
+
+        if (!sizes.length) {
+            throw new Error("Select at least one size for " + color);
+        }
+
+        const sizeStock = {};
+
+        card.querySelectorAll(".stock-input").forEach(input => {
+
+            const value = input.value.trim();
+            const stock = Number(value);
+
+            if (
+                value === "" ||
+                !Number.isInteger(stock) ||
+                stock < 0
+            ) {
+                throw new Error(
+                    "Enter valid stock for " +
+                    color + " - " + input.dataset.size
+                );
+            }
+
+            sizeStock[input.dataset.size] = stock;
+        });
+
+        const imageItems = card._imageItems || [];
+
+        if (!imageItems.length) {
+            throw new Error("At least one image is required for " + color);
+        }
+
+        const descriptors = [];
+        let newFileIndex = 0;
+
+        imageItems.forEach(item => {
+
+            if (item.type === "existing") {
+
+                descriptors.push({
+                    type: "existing",
+                    filename: item.filename
+                });
+
+            } else {
+
+                descriptors.push({
+                    type: "new",
+                    index: newFileIndex
+                });
+
+                newFileIndex++;
+            }
+        });
+
+        // Assign file field names using current card order.
+        // This keeps Flask upload fields correct even after
+        // adding or removing colour variants.
+        const fileInput = card.querySelector(".variant-images");
+
+        fileInput.name = "variant_" + index + "_images";
+
+        // Ensure the upload order matches the JSON descriptors.
+        syncFileInput(card);
+
+        const generatedId = color
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
+        result.push({
+            id: card.dataset.variantId || generatedId,
+            color: color,
+            color_hex: colorHex,
+            sizes: sizes,
+            size_stock: sizeStock,
+            images: descriptors
+        });
+    });
+
+    return result;
+}
+
+
+// =====================================================
+// FORM SUBMISSION
+// =====================================================
+
+form.addEventListener("submit", event => {
+
+    try {
+
+        const mrp = Number(mrpInput.value);
+        const discount = Number(discountInput.value);
+
+        if (
+            !Number.isFinite(mrp) ||
+            mrp <= 0 ||
+            !Number.isFinite(discount) ||
+            discount < 0 ||
+            discount > 100
+        ) {
+            event.preventDefault();
+            alert("Please enter valid MRP and discount.");
+            return;
+        }
+
+        const variants = buildVariantsData();
+
+        variantsJson.value = JSON.stringify(variants);
+
+    } catch (error) {
+
+        event.preventDefault();
+
+        alert(error.message);
+    }
+});
+
+
+// =====================================================
+// INITIALIZE EXISTING VARIANTS
+// =====================================================
+
+if (Array.isArray(initialVariants) && initialVariants.length) {
+
+    initialVariants.forEach(variant => {
+        createVariant(variant);
+    });
+
+} else {
+
+    createVariant({
+        color: {{ product.color | tojson }},
+        color_hex: "#654321",
+        sizes: {{ (product.sizes or []) | tojson }},
+        size_stock: {{ (product.size_stock or {}) | tojson }},
+        images: {{ (product.images or ([product.image] if product.image else [])) | tojson }}
+    });
+}
+
+</script>
+
+</body>
+</html>

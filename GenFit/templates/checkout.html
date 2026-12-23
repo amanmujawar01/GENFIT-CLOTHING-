@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#465B45">
+<title>Checkout | GenFit</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark:#465B45;
+    --sage:#A4B99A;
+    --mint:#C5D8C0;
+    --light:#E3EBDD;
+    --ivory:#FAF9F3;
+    --white:#fff;
+    --text:#283B29;
+    --muted:#7B8778;
+    --border:#E5EBDD;
+    --shadow:0 12px 35px rgba(70,91,69,.08);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--text);min-height:100vh}
+button,input,textarea {font:inherit}
+a {color:inherit;text-decoration:none}
+.topbar {background:var(--dark);color:white;text-align:center;padding:10px 15px;font-size:12px;letter-spacing:1.3px}
+.header {background:white;border-bottom:1px solid var(--border);padding:18px 6%;display:flex;align-items:center;justify-content:space-between}
+.logo {font-size:27px;font-weight:800;letter-spacing:2px;color:var(--dark)}
+.logo span {color:var(--sage)}
+.secure {display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:600}
+.page {max-width:1180px;margin:0 auto;padding:40px 22px 70px}
+.heading {margin-bottom:30px}
+.heading h1 {font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,42px);color:var(--dark);margin-bottom:8px}
+.heading p {color:var(--muted);font-size:14px}
+.steps {display:flex;align-items:center;gap:12px;margin-top:23px;font-size:12px;font-weight:700;color:var(--muted)}
+.step {display:flex;align-items:center;gap:7px}
+.step-number {width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#E9EEE5}
+.step.active {color:var(--dark)}
+.step.active .step-number {background:var(--dark);color:white}
+.step-line {width:35px;height:1px;background:var(--border)}
+.checkout-layout {display:grid;grid-template-columns:1fr 390px;gap:25px;align-items:start}
+.left-column {display:flex;flex-direction:column;gap:20px}
+.panel {background:white;border:1px solid var(--border);border-radius:18px;padding:27px;box-shadow:var(--shadow)}
+.panel-heading {display:flex;align-items:center;gap:12px;margin-bottom:23px}
+.panel-icon {width:39px;height:39px;border-radius:12px;background:var(--light);color:var(--dark);display:grid;place-items:center;font-size:18px}
+.panel-heading h2,.summary h2 {font-size:18px;color:var(--dark)}
+.panel-heading p {font-size:12px;color:var(--muted);margin-top:3px}
+.profile-notice {display:none;background:#F1F6EE;border:1px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--dark);font-size:12px;margin-bottom:18px;line-height:1.6}
+.profile-notice.show {display:block}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field {display:flex;flex-direction:column;gap:7px}
+.field.full {grid-column:1/-1}
+.field label {font-size:12px;font-weight:700;color:var(--dark)}
+.field input,.field textarea {width:100%;border:1px solid var(--border);background:#FCFDFB;padding:13px 14px;border-radius:10px;outline:none;color:var(--text);font-size:13px;transition:.2s}
+.field input:focus,.field textarea:focus {border-color:var(--sage);box-shadow:0 0 0 3px rgba(164,185,154,.13)}
+.field textarea {min-height:85px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder {color:#A4ADA1}
+.save-address {display:flex;align-items:center;gap:9px;margin-top:19px;font-size:12px;color:var(--muted);cursor:pointer}
+.save-address input {accent-color:var(--dark);width:15px;height:15px}
+.payment-options {display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.payment-card {position:relative;border:1px solid var(--border);background:#FCFDFB;border-radius:13px;padding:17px 14px;transition:.2s}
+.payment-card.selected {border:2px solid var(--dark);background:#F5F8F2;padding:16px 13px}
+.payment-card.disabled {opacity:.48;background:#F4F4F1;cursor:not-allowed}
+.payment-card input {position:absolute;opacity:0}
+.payment-name {display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--dark)}
+.payment-logo {width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--light);font-size:17px}
+.payment-description {font-size:11px;color:var(--muted);margin-top:9px}
+.payment-check {position:absolute;right:12px;top:12px;width:17px;height:17px;border:1px solid var(--sage);border-radius:50%}
+.payment-card.selected .payment-check {background:var(--dark);border-color:var(--dark);box-shadow:inset 0 0 0 4px white}
+.coming-soon {display:inline-block;margin-top:9px;font-size:9px;font-weight:800;letter-spacing:.6px;color:#8B7355;background:#F4EDE1;padding:5px 8px;border-radius:20px}
+.summary {position:sticky;top:20px}
+.summary h2 {margin-bottom:20px}
+.summary-items {display:flex;flex-direction:column;gap:16px;max-height:340px;overflow-y:auto;padding-right:4px}
+.summary-item {display:flex;gap:12px;align-items:center}
+.item-image {width:65px;height:76px;flex-shrink:0;background:var(--ivory);border-radius:10px;overflow:hidden}
+.item-image img {width:100%;height:100%;object-fit:cover}
+.item-info {flex:1;min-width:0}
+.item-info h3 {font-size:12px;color:var(--dark);line-height:1.5;margin-bottom:5px}
+.item-info p {font-size:11px;color:var(--muted);margin-top:3px}
+.item-price {font-size:12px;font-weight:800;color:var(--dark);white-space:nowrap}
+.summary-divider {height:1px;background:var(--border);margin:21px 0}
+.price-row {display:flex;justify-content:space-between;gap:10px;margin:13px 0;font-size:13px;color:var(--muted)}
+.price-row strong {color:var(--dark)}
+.free {color:#54834D!important;font-weight:800}
+.total-row {display:flex;justify-content:space-between;align-items:center;color:var(--dark);font-size:16px;font-weight:800;margin-top:20px}
+.total-row strong {font-size:23px}
+.place-order {width:100%;border:none;background:var(--dark);color:white;border-radius:11px;padding:16px;font-size:14px;font-weight:800;cursor:pointer;margin-top:22px;transition:.25s}
+.place-order:hover {background:#354A35;transform:translateY(-2px)}
+.place-order:disabled {opacity:.5;cursor:not-allowed;transform:none}
+.secure-note {display:flex;justify-content:center;gap:7px;color:var(--muted);font-size:11px;margin-top:14px;text-align:center;line-height:1.5}
+.back-cart {display:inline-block;margin-top:20px;color:var(--dark);font-size:12px;font-weight:700}
+.back-cart:hover {text-decoration:underline}
+.empty-cart {display:none;text-align:center;padding:65px 20px;background:white;border-radius:18px;border:1px solid var(--border)}
+.empty-icon {font-size:45px;margin-bottom:15px}
+.empty-cart h2 {color:var(--dark);margin-bottom:9px}
+.empty-cart p {color:var(--muted);font-size:13px}
+.shop-button {display:inline-block;margin-top:20px;background:var(--dark);color:white;padding:13px 24px;border-radius:9px;font-size:13px;font-weight:700}
+.modal-overlay {display:none;position:fixed;inset:0;background:rgba(22,35,23,.65);z-index:1000;justify-content:center;align-items:center;padding:18px}
+.modal-overlay.show {display:flex}
+.qr-modal {width:100%;max-width:410px;max-height:90vh;overflow-y:auto;background:white;border-radius:20px;padding:27px;text-align:center;position:relative;animation:modalIn .25s ease}
+@keyframes modalIn {from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.close-modal {position:absolute;right:16px;top:13px;border:none;background:#F0F3ED;width:31px;height:31px;border-radius:50%;font-size:19px;cursor:pointer;color:var(--dark)}
+.qr-modal h2 {font-family:'Playfair Display',serif;color:var(--dark);margin:10px 0 7px;font-size:25px}
+.qr-modal>p {color:var(--muted);font-size:12px;line-height:1.6}
+.success-icon {width:62px;height:62px;margin:5px auto 12px;border-radius:50%;background:#E3EBDD;color:var(--dark);display:grid;place-items:center;font-size:32px;font-weight:800}
+.order-id-box {background:#F5F8F2;border:1px dashed var(--sage);border-radius:12px;padding:14px;margin:18px 0}
+.order-id-box small {display:block;color:var(--muted);font-size:11px}
+.order-id-box strong {display:block;color:var(--dark);font-size:19px;margin-top:5px}
+.order-detail {display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;text-align:left}
+.order-detail span {color:var(--muted)}
+.order-detail strong {color:var(--dark);text-align:right}
+.demo-warning {background:#F1F6EE;color:var(--dark);padding:11px;border-radius:9px;font-size:11px;line-height:1.5;margin-top:15px}
+.modal-done {width:100%;border:none;background:var(--dark);color:white;padding:13px;border-radius:9px;margin-top:18px;font-weight:700;cursor:pointer}
+.modal-done:hover {background:#354A35}
+.footer {text-align:center;padding:22px;color:var(--muted);font-size:11px;border-top:1px solid var(--border)}
+@media(max-width:850px) {.checkout-layout{grid-template-columns:1fr}.summary{position:static}}
+@media(max-width:520px) {
+.page{padding:27px 14px 45px}.header{padding:15px 18px}.logo{font-size:23px}.secure{font-size:11px}
+.panel{padding:20px 16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+.payment-options{grid-template-columns:1fr}.steps{gap:7px;font-size:10px}.step-line{width:18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">FREE SHIPPING ON YOUR FIRST ORDER</div>
+
+<header class="header">
+    <a href="{{ url_for('home') }}" class="logo">GEN<span>FIT</span></a>
+    <div class="secure"><span>🔒</span> SECURE CHECKOUT</div>
+</header>
+
+<main class="page">
+
+    <div class="heading">
+        <h1>Checkout</h1>
+        <p>Just a few more steps to complete your order.</p>
+
+        <div class="steps">
+            <div class="step"><span class="step-number">✓</span> Cart</div>
+            <div class="step-line"></div>
+            <div class="step active"><span class="step-number">2</span> Checkout</div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-number">3</span> Confirmation</div>
+        </div>
+    </div>
+
+    <div class="empty-cart" id="empty-cart">
+        <div class="empty-icon">🛍️</div>
+        <h2>Your cart is empty</h2>
+        <p>Add some products before proceeding to checkout.</p>
+        <a href="{{ url_for('home') }}" class="shop-button">Continue Shopping</a>
+    </div>
+
+    <form id="checkout-form" autocomplete="on">
+        <div class="checkout-layout" id="checkout-layout">
+
+            <div class="left-column">
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">📍</div>
+                        <div>
+                            <h2>Delivery Address</h2>
+                            <p>Where should we deliver your order?</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-notice" id="profile-notice">
+                        ✓ Your saved account details have been filled in. You can edit them for this delivery.
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="first-name">First Name *</label>
+                            <input type="text" id="first-name" placeholder="First name" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="last-name">Last Name *</label>
+                            <input type="text" id="last-name" placeholder="Last name" required>
+                        </div>
+
+                        <div class="field full">
+                            <label for="mobile">Mobile Number *</label>
+                            <input type="tel" id="mobile" placeholder="10-digit mobile number"
+                                   maxlength="10" inputmode="numeric"
+                                   pattern="[6-9][0-9]{9}" required>
+                        </div>
+
+                        <div class="field full">
+                            <label for="address">Full Address *</label>
+                            <textarea id="address" placeholder="House no., building, street, area" required></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" placeholder="City" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="state">State *</label>
+                            <input type="text" id="state" placeholder="State" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="pincode">PIN Code *</label>
+                            <input type="text" id="pincode" placeholder="6-digit PIN code"
+                                   maxlength="6" inputmode="numeric"
+                                   pattern="[0-9]{6}" required>
+                        </div>
+                    </div>
+
+                    <label class="save-address">
+                        <input type="checkbox" id="save-address" checked>
+                        Save my address on this device for next time
+                    </label>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">💵</div>
+                        <div>
+                            <h2>Payment Method</h2>
+                            <p>Pay when your order is delivered.</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-options">
+
+                        <label class="payment-card selected" data-method="COD">
+                            <input type="radio" name="payment" value="COD" checked>
+                            <span class="payment-check"></span>
+                            <div class="payment-name">
+                                <span class="payment-logo">💵</span>
+                                Cash on Delivery
+                            </div>
+                            <p class="payment-description">Pay in cash when your order arrives.</p>
+                        </label>
+
+                        <div class="payment-card disabled">
+                            <div class="payment-name">
+                                <span class="payment-logo">📱</span>
+                                Online Payment
+                            </div>
+                            <p class="payment-description">UPI, PhonePe and Google Pay.</p>
+                            <span class="coming-soon">COMING SOON</span>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <aside class="panel summary">
+                <h2>Order Summary</h2>
+
+                <div class="summary-items" id="summary-items"></div>
+
+                <div class="summary-divider"></div>
+
+                <div class="price-row">
+                    <span>Items (<span id="item-count">0</span>)</span>
+                    <strong id="subtotal">₹0</strong>
+                </div>
+
+                <div class="price-row">
+                    <span>Shipping</span>
+                    <strong class="free">FREE</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="total-row">
+                    <span>Total Amount</span>
+                    <strong id="total">₹0</strong>
+                </div>
+
+                <button type="submit" class="place-order" id="place-order">
+                    Place COD Order →
+                </button>
+
+                <p class="secure-note">
+                    🔒 No online payment required. Pay when delivered.
+                </p>
+
+                <a href="{{ url_for('cart') }}" class="back-cart">← Return to Cart</a>
+            </aside>
+
+        </div>
+    </form>
+</main>
+
+<div class="modal-overlay" id="qr-modal">
+    <div class="qr-modal">
+        <button type="button" class="close-modal" onclick="closeQR()">×</button>
+
+        <div class="success-icon">✓</div>
+        <h2>Order Placed!</h2>
+        <p>Your GenFit order has been confirmed successfully.</p>
+
+        <div class="order-id-box">
+            <small>YOUR ORDER ID</small>
+            <strong id="confirmation-order-id">GF-000000</strong>
+        </div>
+
+        <div class="order-detail">
+            <span>Order Total</span>
+            <strong id="confirmation-total">₹0</strong>
+        </div>
+
+        <div class="order-detail">
+            <span>Payment Method</span>
+            <strong>Cash on Delivery</strong>
+        </div>
+
+        <div class="order-detail">
+            <span>Payment Status</span>
+            <strong>Pending - Pay on Delivery</strong>
+        </div>
+
+        <div class="order-detail">
+            <span>Order Status</span>
+            <strong>Confirmed</strong>
+        </div>
+
+        <div class="demo-warning">
+            Your order is saved successfully. Please pay the order amount when the delivery arrives.
+        </div>
+
+        <button type="button" class="modal-done" onclick="goToAccount()">
+            View My Orders
+        </button>
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 GENFIT. ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+const CART_KEY = "genfitCart";
+const ADDRESS_KEY = "genfitDeliveryAddress";
+
+const PROFILE_ADDRESS = {{ {
+    "firstName": customer.get("first_name", customer.get("firstName", "")) if customer else "",
+    "lastName": customer.get("last_name", customer.get("lastName", "")) if customer else "",
+    "mobile": customer.get("mobile", customer.get("phone", "")) if customer else "",
+    "address": customer.get("address", "") if customer else "",
+    "city": customer.get("city", "") if customer else "",
+    "state": customer.get("state", "") if customer else "",
+    "pincode": customer.get("pincode", customer.get("pin_code", "")) if customer else ""
+} | tojson }};
+
+const IS_LOGGED_IN = {{ 'true' if customer else 'false' }};
+
+let checkoutCart = [];
+let orderPlaced = false;
+
+function getCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function money(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+function getProductPrice(item) {
+    return Number(
+        item.selling_price ??
+        item.price ??
+        item.product_price ??
+        0
+    ) || 0;
+}
+
+function getProductQuantity(item) {
+    return Math.max(1, Number(item.quantity || item.qty || 1));
+}
+
+function getImage(item) {
+    let image = item.image || item.img || "";
+
+    if (!image && Array.isArray(item.images) && item.images.length) {
+        image = typeof item.images[0] === "string"
+            ? item.images[0]
+            : item.images[0].url || item.images[0].image || "";
+    }
+
+    if (!image) return "";
+
+    if (image.startsWith("http://") || image.startsWith("https://") || image.startsWith("/")) {
+        return image;
+    }
+
+    if (image.startsWith("static/")) return "/" + image;
+    if (image.startsWith("uploads/")) return "/static/" + image;
+
+    return "/static/uploads/" + image;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+function renderSummary() {
+    checkoutCart = getCart();
+
+    const emptyCart = document.getElementById("empty-cart");
+    const layout = document.getElementById("checkout-layout");
+
+    if (checkoutCart.length === 0) {
+        emptyCart.style.display = "block";
+        layout.style.display = "none";
+        return;
+    }
+
+    emptyCart.style.display = "none";
+    layout.style.display = "grid";
+
+    const container = document.getElementById("summary-items");
+    let subtotal = 0;
+    let totalQuantity = 0;
+
+    container.innerHTML = "";
+
+    checkoutCart.forEach(function(item) {
+        const price = getProductPrice(item);
+        const quantity = getProductQuantity(item);
+        const lineTotal = price * quantity;
+
+        subtotal += lineTotal;
+        totalQuantity += quantity;
+
+        const image = getImage(item);
+        const name = item.name || item.title || "GenFit Product";
+        const color = item.color || item.colour || "";
+        const size = item.size || "";
+
+        const imageHTML = image
+            ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(name)}" onerror="this.style.display='none'">`
+            : `<div style="height:100%;display:grid;place-items:center;color:#A4B99A;font-size:22px;">GF</div>`;
+
+        const element = document.createElement("div");
+        element.className = "summary-item";
+
+        element.innerHTML = `
+            <div class="item-image">${imageHTML}</div>
+            <div class="item-info">
+                <h3>${escapeHTML(name)}</h3>
+                ${color ? `<p>Colour: ${escapeHTML(color)}</p>` : ""}
+                ${size ? `<p>Size: ${escapeHTML(size)}</p>` : ""}
+                <p>Qty: ${quantity}</p>
+            </div>
+            <div class="item-price">${money(lineTotal)}</div>
+        `;
+
+        container.appendChild(element);
+    });
+
+    document.getElementById("item-count").textContent = totalQuantity;
+    document.getElementById("subtotal").textContent = money(subtotal);
+    document.getElementById("total").textContent = money(subtotal);
+}
+
+function getAddressFromForm() {
+    return {
+        firstName: document.getElementById("first-name").value.trim(),
+        lastName: document.getElementById("last-name").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        state: document.getElementById("state").value.trim(),
+        pincode: document.getElementById("pincode").value.trim()
+    };
+}
+
+function fillAddressFields(address, overwrite = false) {
+    const fields = {
+        firstName: "first-name",
+        lastName: "last-name",
+        mobile: "mobile",
+        address: "address",
+        city: "city",
+        state: "state",
+        pincode: "pincode"
+    };
+
+    Object.entries(fields).forEach(function(entry) {
+        const key = entry[0];
+        const field = document.getElementById(entry[1]);
+        const value = address[key];
+
+        if (value !== undefined && value !== null && String(value).trim() !== "") {
+            if (overwrite || !field.value.trim()) {
+                field.value = value;
+            }
+        }
+    });
+}
+
+function loadSavedAddress() {
+    if (IS_LOGGED_IN) {
+        fillAddressFields(PROFILE_ADDRESS, true);
+        document.getElementById("profile-notice").classList.add("show");
+    }
+
+    try {
+        const address = JSON.parse(localStorage.getItem(ADDRESS_KEY) || "null");
+        if (address) fillAddressFields(address, false);
+    } catch (error) {
+        console.log("Could not load saved address.");
+    }
+}
+
+function saveAddressOnDevice(address) {
+    const shouldSave = document.getElementById("save-address").checked;
+
+    if (shouldSave) {
+        localStorage.setItem(ADDRESS_KEY, JSON.stringify(address));
+    } else {
+        localStorage.removeItem(ADDRESS_KEY);
+    }
+}
+
+async function saveAddressToProfile(address) {
+    const response = await fetch("/checkout/save-address", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(address)
+    });
+
+    let result = {};
+
+    try {
+        result = await response.json();
+    } catch (error) {
+        throw new Error("Server se valid response nahi mila.");
+    }
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || "Address profile mein save nahi ho paya.");
+    }
+
+    return result;
+}
+
+async function sendOrderToServer(address) {
+    const cartForServer = checkoutCart.map(function(item) {
+        return {
+            id: item.id || item.product_id,
+            product_id: item.product_id || item.id,
+            variant_id: item.variant_id || "",
+            color: item.color || item.colour || "",
+            size: item.size || "",
+            quantity: getProductQuantity(item)
+        };
+    });
+
+    const serverAddress = {
+        first_name: address.firstName,
+        firstName: address.firstName,
+        last_name: address.lastName,
+        lastName: address.lastName,
+        mobile: address.mobile,
+        address: address.address,
+        city: address.city,
+        state: address.state,
+        pincode: address.pincode
+    };
+
+    const response = await fetch("/checkout/place-order", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            items: cartForServer,
+            cart: cartForServer,
+            address: serverAddress,
+            payment_method: "COD"
+        })
+    });
+
+    let result = {};
+
+    try {
+        result = await response.json();
+    } catch (error) {
+        throw new Error("Server se valid response nahi mila.");
+    }
+
+    if (response.status === 401 || result.login_required) {
+        alert("Please login with your mobile number before placing your order.");
+        window.location.href = "/login";
+        return null;
+    }
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || "Order place nahi ho paya.");
+    }
+
+    return result;
+}
+
+document.getElementById("mobile").addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+});
+
+document.getElementById("pincode").addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 6);
+});
+
+document.getElementById("checkout-form").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (orderPlaced) return;
+
+    checkoutCart = getCart();
+
+    if (checkoutCart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    if (!this.reportValidity()) return;
+
+    const address = getAddressFromForm();
+
+    if (!/^[6-9][0-9]{9}$/.test(address.mobile)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        document.getElementById("mobile").focus();
+        return;
+    }
+
+    if (!/^[0-9]{6}$/.test(address.pincode)) {
+        alert("Please enter a valid 6-digit PIN code.");
+        document.getElementById("pincode").focus();
+        return;
+    }
+
+    const orderButton = document.getElementById("place-order");
+    const originalButtonText = orderButton.textContent;
+
+    orderButton.disabled = true;
+    orderButton.textContent = "Placing your COD order...";
+
+    try {
+        if (IS_LOGGED_IN) {
+            await saveAddressToProfile(address);
+        }
+
+        saveAddressOnDevice(address);
+
+        const result = await sendOrderToServer(address);
+
+        if (!result) return;
+
+        const order = result.order || result;
+
+        if (!order.order_id) {
+            throw new Error("Order create hua, lekin confirmation details nahi mili. Admin panel check karo.");
+        }
+
+        orderPlaced = true;
+        localStorage.removeItem(CART_KEY);
+
+        document.getElementById("confirmation-order-id").textContent = order.order_id;
+        document.getElementById("confirmation-total").textContent =
+            money(order.total ?? result.total);
+
+        document.getElementById("qr-modal").classList.add("show");
+
+    } catch (error) {
+        alert(error.message || "Something went wrong. Please try again.");
+    } finally {
+        orderButton.disabled = false;
+        orderButton.textContent = originalButtonText;
+    }
+});
+
+function closeQR() {
+    if (orderPlaced) {
+        window.location.href = "/account";
+        return;
+    }
+
+    document.getElementById("qr-modal").classList.remove("show");
+}
+
+function goToAccount() {
+    window.location.href = "/account";
+}
+
+document.getElementById("qr-modal").addEventListener("click", function(event) {
+    if (event.target === this && orderPlaced) {
+        goToAccount();
+    }
+});
+
+window.addEventListener("storage", function(event) {
+    if (event.key === CART_KEY) renderSummary();
+});
+
+loadSavedAddress();
+renderSummary();
+</script>
+
+</body>
+</html>

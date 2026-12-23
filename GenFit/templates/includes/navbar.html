@@ -1,0 +1,348 @@
+
+<header class="gf-header">
+
+    <!-- LOGO -->
+    <a href="{{ url_for('home') }}" class="gf-logo" aria-label="GenFit home">
+        GenFit<span>.</span>
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="gf-menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="gf-nav" aria-label="Main navigation">
+
+        <a class="{{ 'active' if request.endpoint == 'home' else '' }}"
+           href="{{ url_for('home') }}">Home</a>
+
+        <!-- SHOP DROPDOWN -->
+        <div class="gf-dropdown">
+
+            <a href="{{ url_for('category') }}"
+               class="gf-dropdown-trigger {{ 'active' if request.endpoint in ['category', 'product'] else '' }}">
+                Shop <span aria-hidden="true">⌄</span>
+            </a>
+
+            <div class="gf-dropdown-menu">
+
+                {% for cat in categories|default([]) %}
+                    <a href="{{ url_for('category', type=cat) }}">
+                        {{ cat }}
+                    </a>
+                {% endfor %}
+
+                <a class="dropdown-all" href="{{ url_for('category') }}">
+                    View all collections →
+                </a>
+
+            </div>
+        </div>
+
+        <a class="{{ 'active' if request.endpoint == 'about' else '' }}"
+           href="{{ url_for('about') }}">Our Story</a>
+
+        <a class="{{ 'active' if request.endpoint == 'contact' else '' }}"
+           href="{{ url_for('contact') }}">Contact</a>
+
+    </nav>
+
+    <!-- RIGHT SIDE ACTIONS -->
+    <div class="gf-header-actions">
+
+        <!-- SEARCH -->
+        <button class="gf-icon-button"
+                type="button"
+                id="gf-search-toggle"
+                aria-label="Search products"
+                aria-expanded="false">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 5 5"></path>
+            </svg>
+
+        </button>
+
+        <!-- WISHLIST -->
+        <a class="gf-icon-button"
+           href="{{ url_for('wishlist') }}"
+           aria-label="Wishlist"
+           title="Wishlist">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.8 4.8 0 0 1 8.8-2.5 4.8 4.8 0 0 1 8.8 2.5Z"></path>
+            </svg>
+
+        </a>
+
+        <!-- CUSTOMER PROFILE -->
+        <div class="gf-profile">
+
+            <button class="gf-icon-button gf-profile-toggle"
+                    type="button"
+                    id="gf-profile-toggle"
+                    aria-label="My account"
+                    aria-expanded="false">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21a8 8 0 0 1 16 0"></path>
+                </svg>
+
+                <span class="gf-profile-label">
+                    {% if session.get('customer_mobile') %}
+                        Account
+                    {% else %}
+                        Login
+                    {% endif %}
+                </span>
+
+            </button>
+
+            <div class="gf-profile-menu" id="gf-profile-menu">
+
+                {% if session.get('customer_mobile') %}
+
+                    <div class="gf-profile-menu-heading">
+                        <strong>Welcome to GenFit!</strong>
+                        <span>+91 {{ session.get('customer_mobile') }}</span>
+                    </div>
+
+                    <a href="{{ url_for('account') }}">
+                        My Profile
+                    </a>
+
+                    <a href="{{ url_for('wishlist') }}">
+                        My Wishlist
+                    </a>
+
+                    <div class="gf-profile-menu-footer">
+
+                        <form method="POST"
+                              action="{{ url_for('customer_logout') }}"
+                              onsubmit="return confirm('Are you sure you want to logout?');">
+
+                            <button type="submit">
+                                Logout →
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="gf-profile-menu-heading">
+                        <strong>Welcome to GenFit</strong>
+                        <span>Your style, your account.</span>
+                    </div>
+
+                    <a href="{{ url_for('customer_login') }}">
+                        Login / Create Account
+                    </a>
+
+                    <a href="{{ url_for('wishlist') }}">
+                        My Wishlist
+                    </a>
+
+                    <div class="gf-profile-menu-footer">
+                        <a href="{{ url_for('customer_login') }}">
+                            Sign in to your account →
+                        </a>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- SHOPPING BAG -->
+        <a class="gf-cart-link"
+           href="{{ url_for('cart') }}"
+           aria-label="Shopping bag">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 8h14l1 13H4L5 8Z"></path>
+                <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+            </svg>
+
+            <span>Bag</span>
+
+            <b class="cart-count"
+               id="cart-count"
+               aria-live="polite">0</b>
+
+        </a>
+
+    </div>
+
+    <!-- SEARCH PANEL -->
+    <div class="gf-search-panel" id="gf-search-panel">
+
+        <form action="{{ url_for('category') }}" method="GET">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 5 5"></path>
+            </svg>
+
+            <input type="search"
+                   name="q"
+                   placeholder="Search products, categories..."
+                   aria-label="Search GenFit products"
+                   autocomplete="off">
+
+            <button type="submit">Search</button>
+
+        </form>
+
+    </div>
+
+</header>
+
+<!-- NAVBAR INTERACTIONS -->
+<script>
+(function () {
+
+    const header = document.querySelector(".gf-header");
+
+    if (!header || header.dataset.gfInitialized === "true") return;
+
+    header.dataset.gfInitialized = "true";
+
+    const searchToggle = header.querySelector("#gf-search-toggle");
+    const searchPanel = header.querySelector("#gf-search-panel");
+
+    const profileToggle = header.querySelector("#gf-profile-toggle");
+    const profileMenu = header.querySelector("#gf-profile-menu");
+
+    const menuToggle = header.querySelector(".gf-menu-toggle");
+    const mainNav = header.querySelector(".gf-nav");
+
+    function closeSearch() {
+        if (searchPanel) {
+            searchPanel.classList.remove("is-open");
+        }
+
+        if (searchToggle) {
+            searchToggle.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    function closeProfile() {
+        if (profileMenu) {
+            profileMenu.classList.remove("is-open");
+        }
+
+        if (profileToggle) {
+            profileToggle.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    function closeMobileMenu() {
+        if (mainNav) {
+            mainNav.classList.remove("is-open");
+        }
+
+        if (menuToggle) {
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    if (searchToggle && searchPanel) {
+
+        searchToggle.addEventListener("click", function () {
+
+            const isOpen = searchPanel.classList.toggle("is-open");
+
+            searchToggle.setAttribute("aria-expanded", String(isOpen));
+
+            closeProfile();
+
+            if (isOpen) {
+                searchPanel.querySelector("input")?.focus();
+            }
+
+        });
+
+    }
+
+    if (profileToggle && profileMenu) {
+
+        profileToggle.addEventListener("click", function () {
+
+            const isOpen = profileMenu.classList.toggle("is-open");
+
+            profileToggle.setAttribute("aria-expanded", String(isOpen));
+
+            closeSearch();
+
+        });
+
+    }
+
+    if (menuToggle && mainNav) {
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = mainNav.classList.toggle("is-open");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+            closeSearch();
+            closeProfile();
+
+        });
+
+    }
+
+    document.addEventListener("click", function (event) {
+
+        if (!header.contains(event.target)) {
+            closeSearch();
+            closeProfile();
+            closeMobileMenu();
+        }
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeSearch();
+            closeProfile();
+            closeMobileMenu();
+        }
+
+    });
+
+    header.querySelectorAll(".gf-dropdown-trigger").forEach(function (trigger) {
+
+        trigger.addEventListener("click", function (event) {
+
+            if (window.matchMedia("(max-width: 700px)").matches) {
+
+                event.preventDefault();
+
+                const dropdown = trigger.closest(".gf-dropdown");
+
+                if (dropdown) {
+                    dropdown.classList.toggle("open");
+                }
+
+            }
+
+        });
+
+    });
+
+})();
+</script>

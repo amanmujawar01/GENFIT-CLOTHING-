@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+
+    <title>
+        {% if search_query %}
+            Search: {{ search_query }} | GenFit
+        {% elif selected_category %}
+            {{ selected_category }} | GenFit
+        {% else %}
+            Explore Collection | GenFit
+        {% endif %}
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        /* ANNOUNCEMENT BAR */
+
+        .gf-announcement {
+            background: #465B45;
+            color: #FAF9F3;
+            text-align: center;
+            padding: 10px 12px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .gf-announcement span {
+            color: #C5D8C0;
+        }
+
+        /* PRODUCT ACTIONS: ADD TO CART + WISHLIST */
+
+        .gf-product-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .gf-product-actions .add-to-cart {
+            flex: 1 1 auto;
+            min-width: 0;
+            margin-top: 0;
+            background: #465B45;
+            color: #FAF9F3;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .gf-product-actions .add-to-cart:hover {
+            background: #A4B99A;
+            color: #465B45;
+            transform: translateY(-2px);
+        }
+
+        /* WISHLIST HEART BUTTON */
+
+        .gf-wishlist-btn {
+            width: 44px;
+            min-width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 1px solid #A4B99A;
+            border-radius: 12px;
+            color: #465B45;
+            background: #FAF9F3;
+            cursor: pointer;
+            flex: 0 0 44px;
+            transition: background-color .18s ease, border-color .18s ease;
+        }
+
+        .gf-wishlist-btn:hover {
+            background: #E3EBDD;
+            border-color: #465B45;
+        }
+
+        .gf-wishlist-btn.is-active {
+            color: #465B45;
+            background: #E3EBDD;
+            border-color: #A4B99A;
+        }
+
+        .gf-wishlist-btn svg {
+            display: block;
+            width: 21px;
+            height: 21px;
+        }
+
+        .gf-wishlist-btn:focus-visible {
+            outline: 2px solid #465B45;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 480px) {
+            .gf-product-actions {
+                gap: 7px;
+            }
+
+            .gf-product-actions .add-to-cart {
+                padding-left: 10px;
+                padding-right: 10px;
+                font-size: 13px;
+            }
+
+            .gf-wishlist-btn {
+                width: 42px;
+                min-width: 42px;
+                height: 42px;
+                flex-basis: 42px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gf-wishlist-btn,
+            .gf-product-actions .add-to-cart {
+                transition: none;
+            }
+        }
+
+        /* CATEGORY NAVIGATION */
+
+        #gf-category-strip {
+            display: grid !important;
+
+            grid-auto-flow: column !important;
+            grid-template-rows: 1fr !important;
+            grid-auto-columns: calc((100% - 42px) / 4) !important;
+
+            justify-content: start !important;
+            align-items: stretch !important;
+
+            width: 100% !important;
+            max-width: 1200px !important;
+
+            margin: 30px auto 45px !important;
+            padding: 12px 15px !important;
+
+            gap: 14px !important;
+
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+
+            overscroll-behavior-x: contain;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #A4B99A #E3EBDD;
+
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #gf-category-strip > a.category-option {
+            display: flex !important;
+
+            width: 100% !important;
+            min-width: 0 !important;
+            min-height: 54px !important;
+
+            padding: 14px 12px !important;
+
+            align-items: center !important;
+            justify-content: center !important;
+
+            white-space: nowrap !important;
+
+            border: 1px solid #A4B99A !important;
+            border-radius: 50px !important;
+
+            background: #E3EBDD !important;
+            color: #354B35 !important;
+
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.3px;
+
+            text-decoration: none !important;
+
+            transition: background 0.25s ease,
+                        color 0.25s ease,
+                        transform 0.25s ease;
+        }
+
+        /* HOVER */
+
+        #gf-category-strip > a.category-option:hover {
+            background: #C5D8C0 !important;
+            color: #263D29 !important;
+            border-color: #465B45 !important;
+            transform: translateY(-2px);
+        }
+
+        /* ACTIVE CATEGORY */
+
+        #gf-category-strip > a.category-option.active {
+            background: #465B45 !important;
+            color: #FAF9F3 !important;
+            border-color: #465B45 !important;
+            box-shadow: 0 4px 12px rgba(70, 91, 69, 0.20);
+        }
+
+        #gf-category-strip > a.category-option.active:hover {
+            background: #465B45 !important;
+            color: #FAF9F3 !important;
+        }
+
+        /* ALL COLLECTION BUTTON */
+
+        .all-collection-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #465B45;
+            color: #FAF9F3;
+            padding: 11px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .all-collection-btn:hover {
+            background: #A4B99A;
+            color: #354B35;
+            transform: translateY(-2px);
+        }
+
+        /* TABLET */
+
+        @media (max-width: 768px) {
+            #gf-category-strip {
+                grid-auto-columns: calc((100% - 28px) / 3) !important;
+                gap: 14px !important;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 480px) {
+
+            .gf-announcement {
+                font-size: 10px;
+                letter-spacing: 0.7px;
+            }
+
+            #gf-category-strip {
+                grid-auto-columns: 155px !important;
+                gap: 10px !important;
+                margin: 20px auto 35px !important;
+                padding: 12px 15px !important;
+            }
+
+            #gf-category-strip > a.category-option {
+                min-height: 50px !important;
+                padding: 12px 14px !important;
+                font-size: 14px !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="gf-announcement">
+        ✦ <span>GENFIT</span> — EVERYDAY STYLE, ELEVATED ✦
+    </div>
+
+    <!-- COMMON NAVBAR -->
+
+    {% include 'includes/navbar.html' %}
+
+    <!-- COLLECTION SECTION -->
+
+    <section class="collection-section">
+
+        <div class="collection-navigation">
+            <a href="{{ url_for('home') }}" class="nav-back-btn">
+                ← Home
+            </a>
+        </div>
+
+        <div class="collection-heading">
+            <h1>Explore Our Collection</h1>
+            <p>Discover your perfect style with GenFit.</p>
+        </div>
+
+        <!-- DYNAMIC CATEGORY FILTERS -->
+
+        <div id="gf-category-strip">
+
+            <a href="{{ url_for('category') }}"
+               class="category-option {% if not selected_category %}active{% endif %}">
+                All
+            </a>
+
+            {% for cat in categories %}
+
+                <a href="{{ url_for('category', type=cat) }}"
+                   class="category-option {% if selected_category and selected_category|lower|trim == cat|lower|trim %}active{% endif %}">
+
+                    {{ cat }}
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- COLLECTION HEADING -->
+
+        <div class="all-collection-heading">
+
+            <a href="{{ url_for('category') }}" class="all-collection-btn">
+                All Collection
+            </a>
+
+            <p>
+                {% if search_query %}
+                    Search results for "{{ search_query }}" — {{ products|length }} product(s) found
+                {% elif selected_category %}
+                    {{ selected_category }}
+                {% else %}
+                    Find your favourite style
+                {% endif %}
+            </p>
+
+            {% if search_query %}
+                <a href="{{ url_for('category') }}" class="all-collection-btn">
+                    Clear Search
+                </a>
+            {% endif %}
+
+        </div>
+
+        <!-- PRODUCT GRID -->
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <div class="product-card {{ product.gender|lower }}">
+
+                    <a href="{{ url_for('product', product_id=product.id) }}"
+                       class="product-image-link">
+
+                        <img
+                            src="{% set image_path = product.image|string %}{% if image_path.startswith('http://') or image_path.startswith('https://') or image_path.startswith('/') %}{{ image_path }}{% elif image_path.startswith('static/') %}{{ url_for('static', filename=image_path[7:]) }}{% elif image_path.startswith('uploads/') %}{{ url_for('static', filename=image_path) }}{% else %}{{ url_for('static', filename='uploads/' + image_path) }}{% endif %}"
+                            alt="{{ product.name }}"
+                            class="product-image"
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x750/F5F2EA/465B45?text=GenFit';">
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <span class="product-gender">
+                            {{ product.gender }}
+                        </span>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p class="product-price">
+                            ₹{{ product.price }}
+                        </p>
+
+                        <!-- ADD TO CART + WISHLIST -->
+
+                        <div class="gf-product-actions">
+
+                            <button
+                                class="add-to-cart"
+                                type="button"
+                                data-product='{{ product | tojson | forceescape }}'>
+
+                                Add to Cart 🛒
+
+                            </button>
+
+                            <button
+                                class="gf-wishlist-btn"
+                                type="button"
+                                data-product='{{ product | tojson | forceescape }}'
+                                aria-label="Add to wishlist"
+                                aria-pressed="false"
+                                title="Add to wishlist">
+
+                                <svg viewBox="0 0 24 24" width="21" height="21"
+                                     aria-hidden="true" focusable="false"
+                                     fill="none" stroke="currentColor"
+                                     stroke-width="1.8" stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                        <a href="{{ url_for('product', product_id=product.id) }}"
+                           class="view-product-btn">
+
+                            View Product
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <p class="no-products">
+                    No Products Found!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <p>© 2026 GenFit. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SHARED CART JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+    <!-- ADMIN SHORTCUT -->
+
+    <script src="{{ url_for('static', filename='js/admin-shortcut.js') }}" defer></script>
+
+</body>
+</html>

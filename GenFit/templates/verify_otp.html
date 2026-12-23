@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+
+    <title>Verify OTP | GenFit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #FAF9F3;
+            font-family: 'DM Sans', sans-serif;
+            color: #263B2A;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            padding: 22px 7%;
+            border-bottom: 1px solid #E3EBDD;
+        }
+
+        .logo {
+            text-decoration: none;
+            color: #465B45;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #A4B99A;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .otp-card {
+            width: 100%;
+            max-width: 450px;
+            background: #fff;
+            padding: 45px 38px;
+            border-radius: 22px;
+            border: 1px solid #E3EBDD;
+            box-shadow: 0 15px 45px rgba(70, 91, 69, 0.08);
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            background: #E3EBDD;
+            color: #465B45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 10px;
+            color: #263B2A;
+        }
+
+        .subtitle {
+            color: #788575;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .mobile-number {
+            color: #465B45;
+            font-weight: 700;
+        }
+
+        .demo-box {
+            background: #F1F6ED;
+            border: 1px dashed #A4B99A;
+            padding: 15px;
+            border-radius: 11px;
+            margin-bottom: 24px;
+        }
+
+        .demo-label {
+            color: #71836B;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .demo-code {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: #465B45;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .otp-input {
+            width: 100%;
+            height: 58px;
+            border: 1px solid #DCE5D8;
+            border-radius: 11px;
+            outline: none;
+            padding: 0 15px;
+            font-family: inherit;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 12px;
+            text-align: center;
+            color: #465B45;
+        }
+
+        .otp-input:focus {
+            border-color: #718D6B;
+            box-shadow: 0 0 0 3px rgba(164, 185, 154, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: 11px;
+            background: #465B45;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 22px;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            background: #354A35;
+            transform: translateY(-2px);
+        }
+
+        .flash {
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: #F1F6ED;
+            color: #465B45;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #647A60;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #263B2A;
+        }
+
+        @media (max-width: 480px) {
+            .otp-card {
+                padding: 32px 23px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            GEN<span>FIT</span>
+        </a>
+    </header>
+
+    <main class="main">
+        <section class="otp-card">
+
+            <div class="icon">✓</div>
+
+            <h1>Verify OTP</h1>
+
+            <p class="subtitle">
+                Enter the 6-digit verification code for
+                <span class="mobile-number">+91 {{ mobile }}</span>.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if demo_otp %}
+                <div class="demo-box">
+                    <p class="demo-label">Demo OTP — SMS not connected</p>
+                    <div class="demo-code">{{ demo_otp }}</div>
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <label for="otp">Enter 6-digit OTP</label>
+
+                <input
+                    type="text"
+                    id="otp"
+                    name="otp"
+                    class="otp-input"
+                    placeholder="••••••"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required
+                    autofocus
+                >
+
+                <button type="submit" class="submit-btn">
+                    Verify & Continue →
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('customer_login') }}" class="back">
+                ← Change Mobile Number
+            </a>
+
+        </section>
+    </main>
+
+</body>
+</html>

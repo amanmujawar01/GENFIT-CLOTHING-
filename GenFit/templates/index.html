@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4B3328">
+    <meta name="description" content="Discover everyday essentials and relaxed streetwear at GenFit.">
+
+    <title>GenFit | Everyday Style, Elevated</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body class="home-page">
+
+    <div class="announcement-bar">
+        A LITTLE MORE COMFORT. A LOT MORE YOU.
+        <span>DISCOVER GENFIT</span>
+    </div>
+
+    {% include 'includes/navbar.html' %}
+
+    <main>
+
+        <!-- HERO BANNER SLIDER -->
+        <section class="gf-hero gf-hero-slider" id="genfitHero" aria-label="GENFIT featured collections">
+            {% for slide in hero_slides %}
+            <article class="gf-hero-slide {% if loop.first %}is-active{% endif %}" data-slide-index="{{ loop.index0 }}">
+                <div class="gf-hero-image" role="img" aria-label="GENFIT fashion banner"
+                     style="background-image:url('{{ url_for('static', filename='uploads/' + slide.image) }}')"></div>
+                <div class="gf-hero-shade"></div>
+                <div class="gf-hero-content">
+                    <p class="hero-label">GENFIT — NEW COLLECTION</p>
+                    <h1>{{ slide.heading or 'WEAR YOUR OWN STYLE.' }}</h1>
+                    <p>{{ slide.description or 'Discover premium essentials and modern streetwear.' }}</p>
+                    <a href="{% if slide.product_id %}{{ url_for('product', product_id=slide.product_id|int) }}{% else %}{{ url_for('category') }}{% endif %}">{{ slide.button_text or 'SHOP NOW' }} <span>→</span></a>
+                </div>
+                <div class="hero-index"><span>{{ '%02d'|format(loop.index) }}</span> / GENFIT COLLECTION</div>
+            </article>
+            {% else %}
+            <article class="gf-hero-slide is-active">
+                <div class="gf-hero-image" style="background-image:url('{{ url_for('static', filename='uploads/' + banner_image) }}')"></div>
+                <div class="gf-hero-shade"></div>
+                <div class="gf-hero-content"><p class="hero-label">GENFIT — NEW COLLECTION</p><h1>WEAR YOUR<br><em>OWN STYLE.</em></h1><p>Discover premium essentials and modern streetwear designed for everyday confidence and comfort.</p><a href="{{ url_for('category') }}">SHOP COLLECTION <span>→</span></a></div>
+            </article>
+            {% endfor %}
+            {% if hero_slides|length > 1 %}
+            <button class="gf-hero-arrow gf-hero-prev" type="button" aria-label="Previous banner">‹</button>
+            <button class="gf-hero-arrow gf-hero-next" type="button" aria-label="Next banner">›</button>
+            <div class="gf-hero-dots" aria-label="Choose banner">
+                {% for slide in hero_slides %}<button type="button" class="{% if loop.first %}active{% endif %}" data-slide-to="{{ loop.index0 }}" aria-label="Show banner {{ loop.index }}"></button>{% endfor %}
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- SHOPPING BENEFITS -->
+        <section class="gf-benefits" aria-label="Shopping benefits">
+
+            <div>
+                <span class="benefit-mark">✳</span>
+                <p>Everyday comfort</p>
+            </div>
+
+            <div>
+                <span class="benefit-mark">◇</span>
+                <p>Easy-to-style essentials</p>
+            </div>
+
+            <div>
+                <span class="benefit-mark">↗</span>
+                <p>Made for your pace</p>
+            </div>
+
+        </section>
+
+        <!-- DYNAMIC CATEGORIES -->
+        <section class="gf-category-section section-shell">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE GENFIT EDIT</p>
+                    <h2>Shop by <em>category</em></h2>
+                </div>
+
+                <a class="text-link" href="{{ url_for('category') }}">
+                    Explore all <span>→</span>
+                </a>
+            </div>
+
+            <div class="gf-category-grid" id="gf-home-category-grid">
+
+                {% for category_name in categories %}
+
+                <a class="gf-category-tile
+                    {% if loop.index0 == 0 %}tile-tees
+                    {% elif loop.index0 == 1 %}tile-track
+                    {% elif loop.index0 == 2 %}tile-pants
+                    {% elif loop.index0 == 3 %}tile-henley
+                    {% endif %}"
+                   href="{{ url_for('category', type=category_name) }}">
+
+                    <img
+                        src="{% if category_images.get(category_name) %}{{ url_for('static', filename='uploads/' + category_images.get(category_name)) }}{% else %}https://placehold.co/900x1100/F5F2EA/465B45?text=GenFit+Collection{% endif %}"
+                        alt="{{ category_name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/900x1100/F5F2EA/465B45?text=GenFit+Collection';">
+
+                    <span class="tile-number">
+                        {{ '%02d'|format(loop.index) }} / GENFIT COLLECTION
+                    </span>
+
+                    <span class="tile-title">
+                        {{ category_name }}
+                    </span>
+
+                    <span class="tile-arrow">↗</span>
+
+                </a>
+
+                {% else %}
+
+                <p class="empty-products">
+                    Categories will be available soon.
+                </p>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- NEW ARRIVALS -->
+        <section class="gf-arrivals-section">
+
+            <div class="section-shell">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">FRESH FROM GENFIT</p>
+                        <h2>New <em>arrivals</em></h2>
+
+                        <p class="section-subtitle">
+                            The pieces you'll keep reaching for.
+                        </p>
+                    </div>
+
+                    <a class="text-link" href="{{ url_for('category') }}">
+                        View all products <span>→</span>
+                    </a>
+                </div>
+
+                <div class="gf-product-row">
+
+                    {% for product in new_arrivals %}
+
+                    {% set image_path = product.image|string %}
+
+                    <article class="gf-product-card" style="position: relative;">
+
+                        <a class="gf-product-image"
+                           href="{{ url_for('product', product_id=product.id) }}">
+
+                            <img
+                                src="{% if image_path.startswith('http://') or image_path.startswith('https://') or image_path.startswith('/') %}{{ image_path }}{% elif image_path.startswith('static/') %}{{ url_for('static', filename=image_path[7:]) }}{% elif image_path.startswith('uploads/') %}{{ url_for('static', filename=image_path) }}{% else %}{{ url_for('static', filename='uploads/' + image_path) }}{% endif %}"
+                                alt="{{ product.name }}"
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x750/F5F2EA/465B45?text=GenFit';">
+
+                            <span class="product-label">NEW IN</span>
+
+                            {% if product.original_price is defined
+                                  and product.original_price|float > product.price|float
+                                  and product.original_price|float > 0 %}
+
+                                {% set discount = ((product.original_price|float - product.price|float) / product.original_price|float * 100)|round(0)|int %}
+
+                                <span class="gf-discount-badge">
+                                    {{ discount }}% OFF
+                                </span>
+
+                            {% endif %}
+
+                            <span class="gf-image-view">View Product ↗</span>
+
+                        </a>
+
+                        <!-- WISHLIST HEART BUTTON -->
+                        <button
+                            class="gf-wishlist-btn"
+                            type="button"
+                            data-product='{{ product | tojson | forceescape }}'
+                            aria-label="Add {{ product.name }} to wishlist"
+                            title="Add to wishlist">
+                        </button>
+
+                        <div class="gf-product-details">
+
+                            <div class="gf-product-meta">
+                                <span>{{ product.category }}</span>
+                                <span>{{ product.gender }}</span>
+                            </div>
+
+                            <a class="gf-product-name"
+                               href="{{ url_for('product', product_id=product.id) }}">
+                                {{ product.name }}
+                            </a>
+
+                            <div class="gf-product-bottom">
+
+                                <div class="gf-price-area">
+                                    <strong class="gf-current-price">
+                                        ₹{{ product.price }}
+                                    </strong>
+
+                                    {% if product.original_price is defined
+                                          and product.original_price|float > product.price|float
+                                          and product.original_price|float > 0 %}
+
+                                        <del class="gf-original-price">
+                                            ₹{{ product.original_price }}
+                                        </del>
+
+                                    {% endif %}
+                                </div>
+
+                                <button
+                                    class="gf-add-button add-to-cart"
+                                    type="button"
+                                    data-product='{{ product | tojson | forceescape }}'
+                                    aria-label="Add {{ product.name }} to bag">
+
+                                    <span>+</span> Add
+                                </button>
+
+                            </div>
+                        </div>
+                    </article>
+
+                    {% else %}
+
+                    <p class="empty-products">
+                        New pieces are on the way. Check back soon.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST SELLERS -->
+        {% if best_sellers %}
+        <section class="gf-best-sellers section-shell">
+            <div class="section-heading"><div><p class="eyebrow">THE MOST LOVED</p><h2>Best <em>sellers</em></h2><p class="section-subtitle">Customer favourites, picked for you.</p></div><a class="text-link" href="{{ url_for('category') }}">Shop all <span>→</span></a></div>
+            <div class="gf-product-row">
+                {% for product in best_sellers %}
+                {% set image_path = product.image|string %}
+                <article class="gf-product-card">
+                    <a class="gf-product-image" href="{{ url_for('product', product_id=product.id) }}"><img src="{% if image_path.startswith('http://') or image_path.startswith('https://') or image_path.startswith('/') %}{{ image_path }}{% elif image_path.startswith('static/') %}{{ url_for('static', filename=image_path[7:]) }}{% elif image_path.startswith('uploads/') %}{{ url_for('static', filename=image_path) }}{% else %}{{ url_for('static', filename='uploads/' + image_path) }}{% endif %}" alt="{{ product.name }}" loading="lazy"><span class="product-label">BEST SELLER</span></a>
+                    <div class="gf-product-details"><div class="gf-product-meta"><span>{{ product.category }}</span><span>★ {{ product.rating|default(0) }}</span></div><a class="gf-product-name" href="{{ url_for('product', product_id=product.id) }}">{{ product.name }}</a><div class="gf-product-bottom"><div class="gf-price-area"><strong class="gf-current-price">₹{{ product.price }}</strong>{% if product.original_price and product.original_price|float > product.price|float %}<del class="gf-original-price">₹{{ product.original_price }}</del>{% endif %}</div><button class="gf-add-button add-to-cart" type="button" data-product='{{ product | tojson | forceescape }}'><span>+</span> Add</button></div></div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- CUSTOMER REVIEWS -->
+        {% if customer_reviews %}
+        <section class="gf-reviews-section">
+            <div class="section-shell"><div class="section-heading"><div><p class="eyebrow">REAL WORDS, REAL PEOPLE</p><h2>Customer <em>love</em></h2><p class="section-subtitle">A little love from the GENFIT community.</p></div><div class="gf-review-controls"><button type="button" id="reviewPrev" aria-label="Previous reviews">‹</button><button type="button" id="reviewNext" aria-label="Next reviews">›</button></div></div>
+                <div class="gf-review-track" id="reviewTrack">{% for review in customer_reviews %}<article class="gf-review-card"><div class="gf-review-stars">{% for star in range(review.rating|int) %}★{% endfor %}</div><p>“{{ review.review_text }}”</p><strong>{{ review.customer_name }}</strong><span>Verified GENFIT feedback</span></article>{% endfor %}</div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- PRODUCT VIDEOS -->
+        {% if product_videos %}
+        <section class="gf-video-section section-shell"><div class="section-heading"><div><p class="eyebrow">SEE THE FIT IN MOTION</p><h2>GENFIT <em>on video</em></h2></div></div><div class="gf-video-track">{% for video in product_videos %}<article class="gf-video-card"><a href="{{ url_for('product', product_id=video.product_id|int) }}" class="gf-video-frame"><video muted playsinline preload="metadata"><source src="{{ url_for('static', filename='uploads/videos/' + video.filename) }}" type="{% if video.filename.lower().endswith('.webm') %}video/webm{% else %}video/mp4{% endif %}"></video><span class="gf-video-play">▶</span></a><a class="gf-video-product" href="{{ url_for('product', product_id=video.product_id|int) }}">{{ video.product_name }} <span>View product ↗</span></a></article>{% endfor %}</div></section>
+        {% endif %}
+
+        <!-- BRAND BANNER -->
+        <section class="gf-brand-banner">
+
+            <div class="brand-banner-copy">
+                <p class="eyebrow light-eyebrow">THE GENFIT WAY</p>
+
+                <h2>
+                    Less fuss.<br>
+                    <em>More feeling.</em>
+                </h2>
+
+                <p>
+                    Good clothes should feel as good as they look.
+                    Start with the pieces that feel like you.
+                </p>
+
+                <a class="gf-button gf-button-outline"
+                   href="{{ url_for('about') }}">
+                    Get to know us <span>→</span>
+                </a>
+            </div>
+
+            <div
+                class="brand-banner-image"
+                role="img"
+                aria-label="GenFit brand fashion editorial"
+                style="background-image: url('{% if brand_banner_image %}{{ url_for('static', filename='uploads/' + brand_banner_image) }}{% else %}https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200{% endif %}');">
+            </div>
+
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="gf-newsletter section-shell">
+
+            <p class="eyebrow">STAY IN THE LOOP</p>
+
+            <h2>A good fit, <em>in your inbox.</em></h2>
+
+            <p>
+                Follow our journey for new drops, styling ideas
+                and GenFit updates.
+            </p>
+
+            <a class="gf-connect-button"
+               href="{{ url_for('contact') }}">
+                Connect with GenFit
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="gf-footer">
+
+        <div class="footer-main section-shell">
+
+            <div class="footer-brand">
+                <a href="{{ url_for('home') }}" class="gf-logo">
+                    GenFit<span>.</span>
+                </a>
+
+                <p>
+                    Everyday comfort.<br>
+                    Personal style.
+                </p>
+            </div>
+
+            <!-- DYNAMIC FOOTER CATEGORIES -->
+            <div class="footer-column">
+                <h3>Explore</h3>
+
+                <a href="{{ url_for('category') }}">Shop all</a>
+
+                {% for category_name in categories %}
+
+                    <a href="{{ url_for('category', type=category_name) }}">
+                        {{ category_name }}
+                    </a>
+
+                {% endfor %}
+            </div>
+
+            <div class="footer-column">
+                <h3>GenFit</h3>
+
+                <a href="{{ url_for('about') }}">Our story</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('cart') }}">Shopping bag</a>
+            </div>
+
+            <div class="footer-note">
+                <p>Wear what feels like you.</p>
+                <span>THANK YOU FOR BEING HERE.</span>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom section-shell">
+            <span>© 2026 GenFit. All rights reserved.</span>
+            <span>MADE FOR EVERYDAY MOVEMENT.</span>
+        </div>
+
+    </footer>
+
+    <!-- FLOATING CART BUTTON -->
+    <a href="{{ url_for('cart') }}"
+       class="gf-floating-cart"
+       id="gf-floating-cart"
+       aria-label="Open shopping bag">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l1 13H4L5 8Z"/>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+        </svg>
+
+        <span class="gf-floating-cart-count"
+              id="floating-cart-count"
+              aria-live="polite">0</span>
+    </a>
+
+    <!-- CART DRAWER BACKDROP -->
+    <div class="gf-cart-backdrop" id="gf-cart-backdrop"></div>
+
+    <!-- RIGHT SIDE MINI CART -->
+    <aside class="gf-cart-drawer" id="gf-cart-drawer"
+           aria-label="Shopping bag" aria-hidden="true">
+
+        <div class="gf-cart-drawer-header">
+            <div>
+                <p class="eyebrow">YOUR SELECTION</p>
+                <h2>Your Bag <span id="gf-drawer-count">(0)</span></h2>
+            </div>
+
+            <button type="button" class="gf-cart-close"
+                    id="gf-cart-close" aria-label="Close cart">
+                &times;
+            </button>
+        </div>
+
+        <!-- PACKING ANIMATION -->
+        <div class="gf-packing-animation" id="gf-packing-animation">
+            <div class="gf-packing-box">
+                <div class="gf-packing-tissue"></div>
+                <div class="gf-packing-product"></div>
+                <div class="gf-packing-flap"></div>
+            </div>
+            <p class="gf-packing-title">Packing your style...</p>
+            <span>Getting your picks ready</span>
+        </div>
+
+        <!-- CART PRODUCTS -->
+        <div class="gf-cart-drawer-items" id="gf-cart-drawer-items">
+            <div class="gf-drawer-empty">
+                <span class="gf-empty-bag-icon">♧</span>
+                <h3>Your bag is waiting</h3>
+                <p>Looks like you haven't added anything yet.</p>
+                <button type="button" id="gf-continue-shopping">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+
+        <!-- CART FOOTER -->
+        <div class="gf-cart-drawer-footer">
+            <div class="gf-drawer-subtotal">
+                <span>Subtotal</span>
+                <strong id="gf-drawer-subtotal">₹0</strong>
+            </div>
+
+            <p>Shipping and discounts calculated at checkout.</p>
+
+            <a href="{{ url_for('checkout') }}" class="gf-drawer-checkout">
+                PROCEED TO CHECKOUT <span>→</span>
+            </a>
+
+            <a href="{{ url_for('cart') }}" class="gf-view-full-cart">
+                View Full Shopping Bag
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="gf-toast"
+         id="gf-toast"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <script>
+    (() => {
+      const root = document.getElementById('genfitHero'); if (!root) return;
+      const slides = [...root.querySelectorAll('.gf-hero-slide')]; if (slides.length < 2) return;
+      const dots = [...root.querySelectorAll('[data-slide-to]')]; let current = 0;
+      const show = (index) => { current = (index + slides.length) % slides.length; slides.forEach((s,i)=>s.classList.toggle('is-active',i===current)); dots.forEach((d,i)=>d.classList.toggle('active',i===current)); };
+      root.querySelector('.gf-hero-prev')?.addEventListener('click',()=>show(current-1));
+      root.querySelector('.gf-hero-next')?.addEventListener('click',()=>show(current+1));
+      dots.forEach(d=>d.addEventListener('click',()=>show(Number(d.dataset.slideTo))));
+      let timer = setInterval(()=>show(current+1),5000);
+      root.addEventListener('mouseenter',()=>clearInterval(timer));
+      root.addEventListener('mouseleave',()=>timer=setInterval(()=>show(current+1),5000));
+    })();
+    document.querySelectorAll('.gf-video-frame video').forEach(video => { const card=video.closest('.gf-video-frame'); card?.addEventListener('click', e => { e.preventDefault(); if(video.paused){ video.play(); card.classList.add('playing'); } else { video.pause(); card.classList.remove('playing'); } }); });
+    document.getElementById('reviewPrev')?.addEventListener('click',()=>document.getElementById('reviewTrack')?.scrollBy({left:-320,behavior:'smooth'}));
+    document.getElementById('reviewNext')?.addEventListener('click',()=>document.getElementById('reviewTrack')?.scrollBy({left:320,behavior:'smooth'}));
+    </script>
+
+    <!-- LOAD JAVASCRIPT ONCE -->
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/admin-shortcut.js') }}" defer></script>
+
+</body>
+</html>

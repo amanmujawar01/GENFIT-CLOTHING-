@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+
+    <title>Add Product | GenFit Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        body {
+            background: #F8F4EC;
+            color: #4B3328;
+            padding: 35px 18px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            background: #465B45;
+            padding: 11px 19px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 22px rgba(75, 51, 40, 0.06);
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 20px;
+            color: #465B45;
+            font-weight: 800;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DED8CD;
+            border-radius: 9px;
+            background: #FFFEFC;
+            color: #4B3328;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #465B45;
+            box-shadow: 0 0 0 3px rgba(70, 91, 69, 0.10);
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .helper {
+            font-size: 12px;
+            color: #81776B;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .price-preview {
+            background: #E3EBDD;
+            padding: 16px;
+            border-radius: 11px;
+            margin-top: 18px;
+            line-height: 1.9;
+        }
+
+        .price-preview strong {
+            color: #465B45;
+        }
+
+        .variant-card {
+            border: 1px solid #D9E3D4;
+            background: #FAFCF9;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .variant-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .variant-heading h3 {
+            font-size: 17px;
+            color: #465B45;
+        }
+
+        .variant-number {
+            background: #E3EBDD;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 7px;
+        }
+
+        .variant-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .color-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .color-input-row input[type="color"] {
+            width: 55px;
+            min-width: 55px;
+            height: 43px;
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .size-option {
+            background: white;
+            border: 1px solid #D9DED5;
+            border-radius: 9px;
+            padding: 10px 5px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .size-option input {
+            width: auto;
+            margin-right: 4px;
+            accent-color: #465B45;
+        }
+
+        .size-option label {
+            display: inline;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .stock-item {
+            background: white;
+            padding: 10px;
+            border-radius: 9px;
+            border: 1px solid #E5E1D9;
+        }
+
+        .stock-item label {
+            font-size: 12px;
+        }
+
+        .stock-item input {
+            padding: 9px;
+        }
+
+        .image-upload {
+            border: 2px dashed #B7C8B0;
+            background: #F7FAF5;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .image-upload input {
+            border: none;
+            background: transparent;
+            padding: 10px 0;
+        }
+
+        .image-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 13px;
+            margin-top: 17px;
+        }
+
+        .image-item {
+            background: white;
+            border: 1px solid #DDE4D9;
+            border-radius: 11px;
+            padding: 9px;
+            min-width: 0;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 7px;
+            display: block;
+        }
+
+        .image-position {
+            font-size: 11px;
+            font-weight: 800;
+            color: #465B45;
+            margin: 9px 0;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .image-actions button {
+            flex: 1;
+            min-width: 45px;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 5px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .move-btn {
+            background: #E3EBDD;
+            color: #465B45;
+        }
+
+        .remove-image-btn {
+            background: #FBE5E1;
+            color: #A33C30;
+        }
+
+        .image-actions button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .main-image-tag {
+            display: inline-block;
+            background: #465B45;
+            color: white;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .add-variant-btn {
+            width: 100%;
+            padding: 14px;
+            border: 2px dashed #8BA486;
+            border-radius: 11px;
+            background: #F3F7F0;
+            color: #465B45;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-variant-btn:hover {
+            background: #E3EBDD;
+        }
+
+        .remove-variant-btn {
+            border: none;
+            background: #FBE5E1;
+            color: #A33C30;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 11px;
+            background: #465B45;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            background: #344A34;
+            transform: translateY(-2px);
+        }
+
+        .arrival-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F4F7F1;
+            padding: 14px;
+            border-radius: 9px;
+        }
+
+        .arrival-option input {
+            width: auto;
+        }
+
+        .arrival-option label {
+            margin: 0;
+        }
+
+        .flash-message {
+            padding: 12px 15px;
+            background: #FBE5E1;
+            color: #A33C30;
+            border-radius: 9px;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .form-grid,
+            .variant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .size-grid,
+            .stock-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .variant-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <h1>➕ Add New Product</h1>
+
+        <a href="{{ url_for('admin') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('admin_add_product') }}"
+          enctype="multipart/form-data"
+          id="productForm">
+
+        <!-- BASIC INFORMATION -->
+
+        <div class="card">
+
+            <h2 class="section-title">Product Information</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Product Name *</label>
+
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter product name"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>Category *</label>
+
+                    <select name="category" required>
+                        <option value="">Select Category</option>
+
+                        {% for category in categories %}
+                            <option value="{{ category }}">
+                                {{ category }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+
+                    <select name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Men">Men</option>
+                        <option value="Women">Women</option>
+                        <option value="Unisex">Unisex</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Brand</label>
+
+                    <input type="text"
+                           name="brand"
+                           placeholder="Enter brand name">
+                </div>
+
+                <div class="field full">
+                    <label>Description</label>
+
+                    <textarea name="description"
+                              placeholder="Enter product description"></textarea>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRICING -->
+
+        <div class="card">
+
+            <h2 class="section-title">Product Pricing</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>MRP (₹) *</label>
+
+                    <input type="number"
+                           name="mrp"
+                           id="mrp"
+                           min="1"
+                           step="0.01"
+                           placeholder="499"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>Selling Price (₹) *</label>
+
+                    <input type="number"
+                           name="selling_price"
+                           id="selling_price"
+                           min="1"
+                           step="0.01"
+                           placeholder="399"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>Rating (0–5) *</label>
+
+                    <input type="number"
+                           name="rating"
+                           min="0"
+                           max="5"
+                           step="0.1"
+                           value="0"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>Review Count *</label>
+
+                    <input type="number"
+                           name="review_count"
+                           min="0"
+                           value="0"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="price-preview">
+                <div>MRP: ₹<strong id="previewMrp">0.00</strong></div>
+                <div>Discount: <strong id="previewDiscount">0%</strong></div>
+                <div>Selling Price: ₹<strong id="previewSelling">0.00</strong></div>
+            </div>
+
+        </div>
+
+
+        <!-- COLOUR VARIANTS -->
+
+        <div class="card">
+
+            <h2 class="section-title">Product Colour Variants</h2>
+
+            <p class="helper" style="margin-top:-12px;margin-bottom:20px;">
+                Add every available colour separately. Each colour has its
+                own images, sizes and stock.
+            </p>
+
+            <div id="variantsContainer"></div>
+
+            <button type="button"
+                    class="add-variant-btn"
+                    id="addVariantBtn">
+                + Add Another Colour
+            </button>
+
+            <input type="hidden"
+                   name="variants_json"
+                   id="variantsJson">
+
+        </div>
+
+
+        <!-- ARRIVAL -->
+
+        <div class="card">
+
+            <h2 class="section-title">Homepage Visibility</h2>
+
+            <div class="arrival-option">
+
+                <input type="checkbox"
+                       name="is_new_arrival"
+                       value="true"
+                       id="isNewArrival">
+
+                <label for="isNewArrival">
+                    Show this product in New Arrivals
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <div class="card">
+
+            <button type="submit" class="submit-btn" id="saveProductBtn">
+                Save Product
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+"use strict";
+
+const AVAILABLE_SIZES = ["S", "M", "L", "XL", "XXL"];
+
+const variantsContainer = document.getElementById("variantsContainer");
+const addVariantBtn = document.getElementById("addVariantBtn");
+const productForm = document.getElementById("productForm");
+const variantsJson = document.getElementById("variantsJson");
+
+const mrpInput = document.getElementById("mrp");
+const sellingInput = document.getElementById("selling_price");
+
+let variantCounter = 0;
+
+
+// =====================================================
+// PRICE PREVIEW
+// =====================================================
+
+function updatePricePreview() {
+
+    const mrp = Number(mrpInput.value) || 0;
+    const selling = Number(sellingInput.value) || 0;
+
+    const discount = mrp > 0
+        ? Math.max(0, Math.min(100, ((mrp - selling) / mrp) * 100))
+        : 0;
+
+    document.getElementById("previewMrp").textContent =
+        mrp.toFixed(2);
+
+    document.getElementById("previewSelling").textContent =
+        selling.toFixed(2);
+
+    document.getElementById("previewDiscount").textContent =
+        discount.toFixed(2) + "%";
+}
+
+mrpInput.addEventListener("input", updatePricePreview);
+sellingInput.addEventListener("input", updatePricePreview);
+
+
+// =====================================================
+// CREATE COLOUR VARIANT
+// =====================================================
+
+function addVariant() {
+
+    const variantId = variantCounter++;
+
+    const card = document.createElement("div");
+
+    card.className = "variant-card";
+    card.dataset.variantId = variantId;
+
+    card.innerHTML = `
+        <div class="variant-heading">
+
+            <h3>
+                <span class="variant-number">
+                    Colour ${variantsContainer.children.length + 1}
+                </span>
+
+                Colour Variant
+            </h3>
+
+            <button type="button"
+                    class="remove-variant-btn"
+                    data-action="remove-variant">
+                Remove Colour
+            </button>
+
+        </div>
+
+        <div class="variant-grid">
+
+            <div class="field">
+
+                <label>Colour Name *</label>
+
+                <input type="text"
+                       class="variant-color"
+                       placeholder="Example: Chocolate Brown"
+                       required>
+
+            </div>
+
+            <div class="field">
+
+                <label>Colour Code *</label>
+
+                <div class="color-input-row">
+
+                    <input type="color"
+                           class="variant-color-hex"
+                           value="#654321">
+
+                    <input type="text"
+                           class="variant-color-hex-text"
+                           value="#654321"
+                           maxlength="7"
+                           placeholder="#654321"
+                           required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div style="margin-top:22px;">
+
+            <label>Available Sizes *</label>
+
+            <div class="size-grid">
+
+                ${AVAILABLE_SIZES.map(size => `
+                    <div class="size-option">
+
+                        <input type="checkbox"
+                               class="variant-size"
+                               value="${size}"
+                               id="size-${variantId}-${size}">
+
+                        <label for="size-${variantId}-${size}">
+                            ${size}
+                        </label>
+
+                    </div>
+                `).join("")}
+
+            </div>
+
+            <div class="stock-grid"></div>
+
+            <p class="helper">
+                Select sizes and enter the available stock for each size.
+            </p>
+
+        </div>
+
+        <div style="margin-top:23px;">
+
+            <label>Product Images *</label>
+
+            <div class="image-upload">
+
+                <strong>Upload images for this colour</strong>
+
+                <p class="helper">
+                    Select multiple images from your laptop.
+                    The first image will become the main product image.
+                </p>
+
+                <input type="file"
+                       class="variant-images"
+                       accept=".png,.jpg,.jpeg,.webp"
+                       multiple
+                       required>
+
+            </div>
+
+            <div class="image-list"></div>
+
+        </div>
+    `;
+
+    variantsContainer.appendChild(card);
+
+    // Colour picker synchronization
+
+    const colorPicker = card.querySelector(".variant-color-hex");
+    const colorText = card.querySelector(".variant-color-hex-text");
+
+    colorPicker.addEventListener("input", () => {
+        colorText.value = colorPicker.value;
+    });
+
+    colorText.addEventListener("input", () => {
+
+        if (/^#[0-9a-fA-F]{6}$/.test(colorText.value)) {
+            colorPicker.value = colorText.value;
+        }
+    });
+
+    // Size selection
+
+    card.querySelectorAll(".variant-size").forEach(checkbox => {
+
+        checkbox.addEventListener("change", () => {
+            updateStockFields(card);
+        });
+
+    });
+
+    // Image selection
+
+    card.querySelector(".variant-images").addEventListener(
+        "change",
+        () => renderImages(card)
+    );
+
+    updateStockFields(card);
+    updateVariantNumbers();
+}
+
+
+// =====================================================
+// UPDATE VARIANT NUMBERS
+// =====================================================
+
+function updateVariantNumbers() {
+
+    [...variantsContainer.children].forEach((card, index) => {
+
+        const heading = card.querySelector(".variant-number");
+
+        heading.textContent = `Colour ${index + 1}`;
+    });
+}
+
+
+// =====================================================
+// SIZE-WISE STOCK
+// =====================================================
+
+function updateStockFields(card) {
+
+    const stockGrid = card.querySelector(".stock-grid");
+
+    const selectedSizes = [
+        ...card.querySelectorAll(".variant-size:checked")
+    ].map(input => input.value);
+
+    stockGrid.innerHTML = selectedSizes.map(size => `
+
+        <div class="stock-item">
+
+            <label>${size} Stock *</label>
+
+            <input type="number"
+                   class="variant-stock"
+                   data-size="${size}"
+                   min="0"
+                   step="1"
+                   value="0"
+                   required>
+
+        </div>
+
+    `).join("");
+}
+
+
+// =====================================================
+// IMAGE FILE MANAGEMENT
+// =====================================================
+
+function getVariantFiles(card) {
+
+    const input = card.querySelector(".variant-images");
+
+    return Array.from(input.files || []);
+}
+
+
+function setVariantFiles(card, files) {
+
+    const input = card.querySelector(".variant-images");
+
+    const transfer = new DataTransfer();
+
+    files.forEach(file => {
+        transfer.items.add(file);
+    });
+
+    input.files = transfer.files;
+}
+
+
+// =====================================================
+// IMAGE PREVIEW
+// =====================================================
+
+function renderImages(card) {
+
+    const files = getVariantFiles(card);
+    const imageList = card.querySelector(".image-list");
+
+    imageList.innerHTML = "";
+
+    files.forEach((file, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "image-item";
+
+        const image = document.createElement("img");
+
+        const imageUrl = URL.createObjectURL(file);
+
+        image.src = imageUrl;
+        image.alt = file.name;
+
+        image.onload = () => {
+            URL.revokeObjectURL(imageUrl);
+        };
+
+        const position = document.createElement("div");
+
+        position.className = "image-position";
+        position.textContent = `Image ${index + 1}`;
+
+        item.appendChild(image);
+        item.appendChild(position);
+
+        if (index === 0) {
+
+            const mainTag = document.createElement("span");
+
+            mainTag.className = "main-image-tag";
+            mainTag.textContent = "MAIN IMAGE";
+
+            item.appendChild(mainTag);
+        }
+
+        const actions = document.createElement("div");
+
+        actions.className = "image-actions";
+
+        // Move left
+
+        const leftBtn = document.createElement("button");
+
+        leftBtn.type = "button";
+        leftBtn.className = "move-btn";
+        leftBtn.textContent = "← Left";
+        leftBtn.disabled = index === 0;
+
+        leftBtn.addEventListener("click", () => {
+            moveImage(card, index, index - 1);
+        });
+
+        // Move right
+
+        const rightBtn = document.createElement("button");
+
+        rightBtn.type = "button";
+        rightBtn.className = "move-btn";
+        rightBtn.textContent = "Right →";
+        rightBtn.disabled = index === files.length - 1;
+
+        rightBtn.addEventListener("click", () => {
+            moveImage(card, index, index + 1);
+        });
+
+        // Remove image
+
+        const removeBtn = document.createElement("button");
+
+        removeBtn.type = "button";
+        removeBtn.className = "remove-image-btn";
+        removeBtn.textContent = "Remove";
+
+        removeBtn.addEventListener("click", () => {
+
+            const updated = getVariantFiles(card);
+
+            updated.splice(index, 1);
+
+            setVariantFiles(card, updated);
+
+            renderImages(card);
+        });
+
+        actions.appendChild(leftBtn);
+        actions.appendChild(rightBtn);
+        actions.appendChild(removeBtn);
+
+        item.appendChild(actions);
+
+        imageList.appendChild(item);
+    });
+}
+
+
+// =====================================================
+// MOVE IMAGE
+// =====================================================
+
+function moveImage(card, oldIndex, newIndex) {
+
+    const files = getVariantFiles(card);
+
+    if (
+        newIndex < 0 ||
+        newIndex >= files.length
+    ) {
+        return;
+    }
+
+    const moved = files.splice(oldIndex, 1)[0];
+
+    files.splice(newIndex, 0, moved);
+
+    setVariantFiles(card, files);
+
+    renderImages(card);
+}
+
+
+// =====================================================
+// REMOVE COLOUR VARIANT
+// =====================================================
+
+variantsContainer.addEventListener("click", event => {
+
+    const button = event.target.closest(
+        '[data-action="remove-variant"]'
+    );
+
+    if (!button) {
+        return;
+    }
+
+    const cards = [...variantsContainer.children];
+
+    if (cards.length <= 1) {
+        alert("At least one colour variant is required.");
+        return;
+    }
+
+    button.closest(".variant-card").remove();
+
+    updateVariantNumbers();
+});
+
+
+// =====================================================
+// ADD COLOUR BUTTON
+// =====================================================
+
+addVariantBtn.addEventListener("click", addVariant);
+
+
+// =====================================================
+// BUILD VARIANT DATA
+// =====================================================
+
+function buildVariantsData() {
+
+    const cards = [...variantsContainer.children];
+
+    const result = [];
+    const colorNames = new Set();
+
+    if (!cards.length) {
+        throw new Error("Add at least one colour variant.");
+    }
+
+    for (let index = 0; index < cards.length; index++) {
+
+        const card = cards[index];
+
+        const color = card.querySelector(".variant-color")
+            .value.trim();
+
+        const colorHex = card.querySelector(".variant-color-hex-text")
+            .value.trim();
+
+        if (!color) {
+            throw new Error(
+                `Please enter a colour name for Colour ${index + 1}.`
+            );
+        }
+
+        if (!/^#[0-9a-fA-F]{6}$/.test(colorHex)) {
+            throw new Error(
+                `Enter a valid colour code for ${color}.`
+            );
+        }
+
+        if (colorNames.has(color.toLowerCase())) {
+            throw new Error(
+                `Colour "${color}" is already added.`
+            );
+        }
+
+        colorNames.add(color.toLowerCase());
+
+        // Selected sizes
+
+        const sizes = [
+            ...card.querySelectorAll(".variant-size:checked")
+        ].map(input => input.value);
+
+        if (!sizes.length) {
+            throw new Error(
+                `Select at least one size for ${color}.`
+            );
+        }
+
+        // Size-wise stock
+
+        const sizeStock = {};
+
+        card.querySelectorAll(".variant-stock").forEach(input => {
+
+            const value = input.value.trim();
+            const number = Number(value);
+
+            if (
+                value === "" ||
+                !Number.isInteger(number) ||
+                number < 0
+            ) {
+                throw new Error(
+                    `Enter valid stock for ${color} - ${input.dataset.size}.`
+                );
+            }
+
+            sizeStock[input.dataset.size] = number;
+        });
+
+        // Images
+
+        const files = getVariantFiles(card);
+
+        if (!files.length) {
+            throw new Error(
+                `Upload at least one image for ${color}.`
+            );
+        }
+
+        const allowedExtensions = [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp"
+        ];
+
+        for (const file of files) {
+
+            const extension = file.name
+                .split(".")
+                .pop()
+                .toLowerCase();
+
+            if (!allowedExtensions.includes(extension)) {
+                throw new Error(
+                    `Invalid image format in ${color}.`
+                );
+            }
+        }
+
+        result.push({
+
+            id: color.toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-"),
+
+            color: color,
+
+            color_hex: colorHex,
+
+            sizes: sizes,
+
+            size_stock: sizeStock,
+
+            // Image order is preserved.
+
+            images: files.map((file, fileIndex) => ({
+                type: "new",
+                index: fileIndex
+            }))
+
+        });
+    }
+
+    return result;
+}
+
+
+// =====================================================
+// FORM SUBMISSION
+// =====================================================
+
+productForm.addEventListener("submit", event => {
+
+    try {
+
+        const mrp = Number(mrpInput.value);
+        const selling = Number(sellingInput.value);
+
+        if (
+            !Number.isFinite(mrp) ||
+            !Number.isFinite(selling) ||
+            mrp <= 0 ||
+            selling <= 0 ||
+            selling > mrp
+        ) {
+            event.preventDefault();
+
+            alert("Please enter a valid MRP and Selling Price.");
+
+            return;
+        }
+
+        /*
+         * IMPORTANT FIX:
+         *
+         * Backend expects:
+         * variant_0_images
+         * variant_1_images
+         * variant_2_images
+         *
+         * So we assign names again using the current
+         * variant order immediately before submission.
+         *
+         * This also fixes the issue when a colour is removed.
+         */
+
+        const cards = [...variantsContainer.children];
+
+        cards.forEach((card, index) => {
+
+            const fileInput = card.querySelector(".variant-images");
+
+            fileInput.name = `variant_${index}_images`;
+
+        });
+
+        // Build JSON data
+
+        const variants = buildVariantsData();
+
+        variantsJson.value = JSON.stringify(variants);
+
+    } catch (error) {
+
+        event.preventDefault();
+
+        alert(error.message);
+
+    }
+
+});
+
+
+// =====================================================
+// INITIAL COLOUR VARIANT
+// =====================================================
+
+addVariant();
+
+</script>
+
+</body>
+</html>

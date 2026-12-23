@@ -1,0 +1,15 @@
+{
+    "customers": {
+        "8530489359": {
+            "mobile": "8530489359",
+            "first_name": "Aman",
+            "last_name": "Mujawar",
+            "email": "",
+            "address": "vakhar bhag , miraj",
+            "city": "Miraj",
+            "state": "Maharashtra",
+            "pincode": "416410",
+            "created_at": "2026-12-23 15:35:42"
+        }
+    }
+}

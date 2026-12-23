@@ -1,0 +1,81 @@
+{
+    "orders": [
+        {
+            "order_id": "GF20261223-A6B2DA",
+            "customer_mobile": "8530489359",
+            "customer_name": "Aman Mujawar",
+            "delivery_address": {
+                "first_name": "Aman",
+                "last_name": "Mujawar",
+                "mobile": "8530489359",
+                "address": "kolapur",
+                "city": "Miraj",
+                "state": "Maharashtra",
+                "pincode": "416410"
+            },
+            "items": [
+                {
+                    "product_id": 5,
+                    "variant_id": "brown",
+                    "name": "Men Casual Hoodie",
+                    "color": "Brown",
+                    "color_hex": "#A4B99A",
+                    "size": "S",
+                    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
+                    "price": 599.99,
+                    "mrp": 899.0,
+                    "quantity": 1,
+                    "line_total": 599.99
+                }
+            ],
+            "item_count": 1,
+            "subtotal": 599.99,
+            "shipping": 0,
+            "total": 599.99,
+            "payment_method": "PhonePe",
+            "payment_status": "Pending",
+            "order_status": "Payment Pending",
+            "created_at": "2026-12-23 16:11:05",
+            "stock_reserved": false
+        },
+        {
+            "order_id": "GF261223C9CDE0",
+            "customer_mobile": "8530489359",
+            "mobile": "8530489359",
+            "customer_name": "Aman Mujawar",
+            "delivery_address": {
+                "first_name": "Aman",
+                "last_name": "Mujawar",
+                "address": "vakhar bhag , miraj",
+                "city": "Miraj",
+                "state": "Maharashtra",
+                "pincode": "416410",
+                "mobile": "8530489359"
+            },
+            "items": [
+                {
+                    "product_id": 15,
+                    "variant_id": "beige",
+                    "name": "Women Henley T-Shirt - Beige",
+                    "color": "Beige",
+                    "color_hex": "#A4B99A",
+                    "size": "M",
+                    "image": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600",
+                    "price": 849.0,
+                    "mrp": 849.0,
+                    "quantity": 1,
+                    "line_total": 849.0
+                }
+            ],
+            "item_count": 1,
+            "subtotal": 849.0,
+            "shipping": 0,
+            "total": 849.0,
+            "payment_method": "Cash on Delivery",
+            "payment_status": "Pending",
+            "order_status": "Confirmed",
+            "created_at": "2026-12-23 17:10:33",
+            "stock_reserved": true
+        }
+    ]
+}

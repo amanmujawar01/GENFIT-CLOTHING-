@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+
+    <title>Login | GenFit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #FAF9F3;
+            font-family: 'DM Sans', sans-serif;
+            color: #263B2A;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            padding: 22px 7%;
+            border-bottom: 1px solid #E3EBDD;
+        }
+
+        .logo {
+            text-decoration: none;
+            color: #465B45;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #A4B99A;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            background: #fff;
+            padding: 45px 38px;
+            border-radius: 22px;
+            border: 1px solid #E3EBDD;
+            box-shadow: 0 15px 45px rgba(70, 91, 69, 0.08);
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            background: #E3EBDD;
+            color: #465B45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 10px;
+            color: #263B2A;
+        }
+
+        .subtitle {
+            color: #788575;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .phone-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #DCE5D8;
+            border-radius: 11px;
+            overflow: hidden;
+            height: 55px;
+            background: #fff;
+        }
+
+        .country-code {
+            padding: 0 14px;
+            color: #465B45;
+            font-weight: 700;
+            border-right: 1px solid #E3EBDD;
+        }
+
+        input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            padding: 0 14px;
+            font-family: inherit;
+            font-size: 16px;
+            color: #263B2A;
+            background: transparent;
+        }
+
+        input::placeholder {
+            color: #A6B0A2;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: 11px;
+            background: #465B45;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 22px;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            background: #354A35;
+            transform: translateY(-2px);
+        }
+
+        .note {
+            text-align: center;
+            color: #8A9686;
+            font-size: 12px;
+            margin-top: 22px;
+            line-height: 1.6;
+        }
+
+        .flash {
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: #F1F6ED;
+            color: #465B45;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #647A60;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #263B2A;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 23px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            GEN<span>FIT</span>
+        </a>
+    </header>
+
+    <main class="main">
+        <section class="login-card">
+
+            <div class="icon">✦</div>
+
+            <h1>Welcome Back</h1>
+
+            <p class="subtitle">
+                Login to your GenFit account using your mobile number.
+                We'll verify your number with a one-time password.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('customer_login') }}">
+
+                <label for="mobile">Mobile Number</label>
+
+                <div class="phone-box">
+                    <span class="country-code">+91</span>
+
+                    <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        placeholder="Enter 10-digit mobile number"
+                        maxlength="10"
+                        pattern="[6-9][0-9]{9}"
+                        inputmode="numeric"
+                        autocomplete="tel-national"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Get OTP →
+                </button>
+
+            </form>
+
+            <p class="note">
+                By continuing, you agree to GenFit's terms and privacy policy.
+            </p>
+
+            <a href="{{ url_for('home') }}" class="back">
+                ← Back to Shopping
+            </a>
+
+        </section>
+    </main>
+
+</body>
+</html>

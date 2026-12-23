@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#465B45">
+
+    <title>My Wishlist | GenFit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        :root {
+            --sage: #A4B99A;
+            --mint: #C5D8C0;
+            --dark-green: #465B45;
+            --ivory: #FAF9F3;
+            --text: #263526;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ivory);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .wishlist-page {
+            min-height: 65vh;
+            padding: 65px 5% 90px;
+        }
+
+        .wishlist-container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .wishlist-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .wishlist-heading .eyebrow {
+            color: var(--dark-green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .wishlist-heading h1 {
+            margin: 12px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 54px);
+            font-weight: 600;
+        }
+
+        .wishlist-heading h1 em {
+            color: var(--dark-green);
+        }
+
+        .wishlist-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .wishlist-count {
+            color: var(--dark-green);
+            font-weight: 700;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .wishlist-card {
+            position: relative;
+            min-width: 0;
+            background: #fff;
+            border: 1px solid #e9eee5;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(40, 60, 40, .09);
+        }
+
+        .wishlist-image {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background: #f1f3ed;
+            overflow: hidden;
+        }
+
+        .wishlist-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .wishlist-card:hover .wishlist-image img {
+            transform: scale(1.04);
+        }
+
+        .wishlist-remove {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--dark-green);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,.10);
+            transition: .2s ease;
+        }
+
+        .wishlist-remove:hover {
+            background: var(--dark-green);
+            color: #fff;
+        }
+
+        .wishlist-remove svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+        }
+
+        .wishlist-info {
+            padding: 17px;
+        }
+
+        .wishlist-category {
+            color: #82917d;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .wishlist-name {
+            display: block;
+            margin: 7px 0 12px;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .wishlist-price {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .wishlist-price strong {
+            color: var(--dark-green);
+            font-size: 17px;
+        }
+
+        .wishlist-price del {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .wishlist-view {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--dark-green);
+            color: #fff;
+            border: 1px solid var(--dark-green);
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: .2s ease;
+        }
+
+        .wishlist-view:hover {
+            background: #344633;
+        }
+
+        .wishlist-empty {
+            display: none;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 55px 20px;
+            text-align: center;
+            background: #fff;
+            border: 1px solid #e9eee5;
+            border-radius: 14px;
+        }
+
+        .wishlist-empty-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #edf3e9;
+            display: grid;
+            place-items: center;
+            color: var(--dark-green);
+        }
+
+        .wishlist-empty-icon svg {
+            width: 34px;
+            height: 34px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+        }
+
+        .wishlist-empty h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin: 0 0 10px;
+        }
+
+        .wishlist-empty p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .wishlist-shop-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 25px;
+            background: var(--dark-green);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 900px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .wishlist-page {
+                padding: 45px 4% 65px;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .wishlist-info {
+                padding: 12px;
+            }
+
+            .wishlist-name {
+                font-size: 13px;
+            }
+
+            .wishlist-price strong {
+                font-size: 15px;
+            }
+
+            .wishlist-remove {
+                width: 34px;
+                height: 34px;
+                top: 8px;
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gf-announcement">
+        ✦ <span>GENFIT</span> — EVERYDAY STYLE, ELEVATED ✦
+    </div>
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="wishlist-page">
+
+        <div class="wishlist-container">
+
+            <div class="wishlist-heading">
+                <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                <h1>My <em>Wishlist</em></h1>
+                <p>Your favourite pieces, all in one place.</p>
+                <p class="wishlist-count">
+                    <span id="wishlist-total">0</span> saved items
+                </p>
+            </div>
+
+            <div class="wishlist-grid" id="wishlist-grid"></div>
+
+            <div class="wishlist-empty" id="wishlist-empty">
+
+                <div class="wishlist-empty-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                    </svg>
+                </div>
+
+                <h2>Your wishlist is waiting</h2>
+
+                <p>
+                    You haven't saved any favourites yet.
+                    Explore GenFit and add the pieces you love.
+                </p>
+
+                <a href="{{ url_for('category') }}" class="wishlist-shop-button">
+                    EXPLORE COLLECTION
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+    (() => {
+        "use strict";
+
+        const STORAGE_KEY = "genfitWishlist";
+
+        const grid = document.getElementById("wishlist-grid");
+        const empty = document.getElementById("wishlist-empty");
+        const total = document.getElementById("wishlist-total");
+
+        function getWishlist() {
+            try {
+                const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                return Array.isArray(data) ? data : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveWishlist(items) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+
+            window.dispatchEvent(new CustomEvent("genfit:wishlist-updated", {
+                detail: items
+            }));
+        }
+
+        function safeText(value) {
+            return String(value ?? "");
+        }
+
+        function getImage(product) {
+            let image = product.image || "";
+
+            if (!image && Array.isArray(product.images) && product.images.length) {
+                image = product.images[0];
+            }
+
+            if (!image) {
+                return "https://placehold.co/600x750/F5F2EA/465B45?text=GenFit";
+            }
+
+            if (image.startsWith("http://") ||
+                image.startsWith("https://") ||
+                image.startsWith("/")) {
+                return image;
+            }
+
+            if (image.startsWith("static/")) {
+                return "/" + image;
+            }
+
+            if (image.startsWith("uploads/")) {
+                return "/static/" + image;
+            }
+
+            return "/static/uploads/" + image;
+        }
+
+        function formatPrice(value) {
+            const number = Number(value || 0);
+
+            return "₹" + number.toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+        }
+
+        function renderWishlist() {
+            const items = getWishlist();
+
+            total.textContent = items.length;
+            grid.innerHTML = "";
+
+            empty.style.display = items.length ? "none" : "block";
+            grid.style.display = items.length ? "grid" : "none";
+
+            items.forEach((product) => {
+                if (!product || product.id === undefined || product.id === null) {
+                    return;
+                }
+
+                const card = document.createElement("article");
+                card.className = "wishlist-card";
+
+                const imageLink = document.createElement("a");
+                imageLink.className = "wishlist-image";
+                imageLink.href = "/product/" + encodeURIComponent(product.id);
+
+                const image = document.createElement("img");
+                image.src = getImage(product);
+                image.alt = safeText(product.name || "GenFit product");
+                image.loading = "lazy";
+                image.onerror = function() {
+                    this.onerror = null;
+                    this.src = "https://placehold.co/600x750/F5F2EA/465B45?text=GenFit";
+                };
+
+                imageLink.appendChild(image);
+
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.className = "wishlist-remove";
+                removeButton.setAttribute("aria-label", "Remove from wishlist");
+                removeButton.title = "Remove from wishlist";
+
+                removeButton.innerHTML = `
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18"
+                              fill="none" stroke="currentColor"
+                              stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                `;
+
+                removeButton.addEventListener("click", function() {
+                    const updated = getWishlist().filter(item =>
+                        String(item.id) !== String(product.id)
+                    );
+
+                    saveWishlist(updated);
+                    renderWishlist();
+                });
+
+                const info = document.createElement("div");
+                info.className = "wishlist-info";
+
+                const category = document.createElement("div");
+                category.className = "wishlist-category";
+                category.textContent = safeText(product.category || "GENFIT");
+
+                const name = document.createElement("a");
+                name.className = "wishlist-name";
+                name.href = "/product/" + encodeURIComponent(product.id);
+                name.textContent = safeText(product.name || "GenFit Product");
+
+                const priceArea = document.createElement("div");
+                priceArea.className = "wishlist-price";
+
+                const currentPrice = document.createElement("strong");
+                currentPrice.textContent = formatPrice(
+                    product.price ?? product.selling_price ?? 0
+                );
+
+                priceArea.appendChild(currentPrice);
+
+                const originalPrice = Number(
+                    product.original_price ?? product.mrp ?? 0
+                );
+
+                const sellingPrice = Number(
+                    product.price ?? product.selling_price ?? 0
+                );
+
+                if (originalPrice > sellingPrice && originalPrice > 0) {
+                    const oldPrice = document.createElement("del");
+                    oldPrice.textContent = formatPrice(originalPrice);
+                    priceArea.appendChild(oldPrice);
+                }
+
+                const viewButton = document.createElement("a");
+                viewButton.className = "wishlist-view";
+                viewButton.href = "/product/" + encodeURIComponent(product.id);
+                viewButton.textContent = "VIEW PRODUCT";
+
+                info.append(category, name, priceArea, viewButton);
+                card.append(imageLink, removeButton, info);
+                grid.appendChild(card);
+            });
+
+            total.textContent = grid.children.length;
+            empty.style.display = grid.children.length ? "none" : "block";
+            grid.style.display = grid.children.length ? "grid" : "none";
+        }
+
+        window.addEventListener("storage", function(event) {
+            if (event.key === STORAGE_KEY) {
+                renderWishlist();
+            }
+        });
+
+        window.addEventListener("genfit:wishlist-updated", renderWishlist);
+
+        window.addEventListener("pageshow", renderWishlist);
+
+        renderWishlist();
+
+    })();
+    </script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/admin-shortcut.js') }}" defer></script>
+
+</body>
+</html>
